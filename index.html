@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>काठमाडौँ जिल्ला अदालत — कर्मचारी विवरण</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+<style>
+:root {
+  --ink:      #0f172a;
+  --ink2:     #334155;
+  --muted:    #64748b;
+  --line:     #e2e8f0;
+  --bg:       #f8fafc;
+  --surface:  #ffffff;
+  --gold:     #b8862a;
+  --gold-lt:  #fdf5e6;
+  --gold-mid: #f0c96b;
+  --red:      #c62828;
+  --blue:     #1e40af;
+  --blue-lt:  #eff6ff;
+  --green:    #166534;
+  --green-lt: #f0fdf4;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.08), 0 1px 2px rgba(15,23,42,.06);
+  --shadow:    0 4px 12px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.06);
+  --shadow-lg: 0 16px 40px rgba(15,23,42,.12);
+  --radius:    12px;
+  --radius-sm: 8px;
+  --topH:      112px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;font-size:14px;line-height:1.5;padding-top:var(--topH)}
+button,input,select{font:inherit}
+
+/* ── TOPBAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--ink);color:#fff;border-bottom:2px solid var(--gold)}
+.top-inner{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:12px 20px;max-width:1600px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.brand-logo{width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--ink);flex-shrink:0}
+.brand-text h1{font-size:15px;font-weight:700;line-height:1.2;letter-spacing:.01em}
+.brand-text small{font-size:11px;opacity:.55;font-family:'Inter',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.search-zone{display:flex;gap:8px;align-items:center}
+.search-wrap{position:relative;flex:1;min-width:280px}
+.search-wrap input{width:100%;height:40px;border-radius:var(--radius);border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);color:#fff;padding:0 40px 0 40px;outline:none;transition:border .2s,background .2s;font-size:14px}
+.search-wrap input::placeholder{color:rgba(255,255,255,.4)}
+.search-wrap input:focus{border-color:var(--gold-mid);background:rgba(255,255,255,.13)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5;pointer-events:none}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:rgba(255,255,255,.5);cursor:pointer;padding:4px;border-radius:6px;display:flex;align-items:center}
+.search-clear:hover{color:#fff;background:rgba(255,255,255,.1)}
+.pill-row{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 10px;border-radius:999px;font-size:12px;font-family:'Inter',sans-serif}
+.pill.gold{background:rgba(184,134,42,.2);border-color:rgba(184,134,42,.4);color:var(--gold-mid)}
+.top-actions{display:flex;gap:6px;align-items:center}
+.icon-btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:rgba(255,255,255,.8);border-radius:var(--radius-sm);padding:8px;cursor:pointer;display:flex;align-items:center;gap:5px;font-size:12px;transition:all .15s}
+.icon-btn:hover{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.icon-btn.accent{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.icon-btn.accent:hover{background:#c99630}
+.icon-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:280px 1fr 300px;gap:0;max-width:1600px;margin:auto;min-height:calc(100vh - var(--topH))}
+
+/* ── SIDEBAR ── */
+.sidebar{background:var(--surface);border-right:1px solid var(--line);position:sticky;top:var(--topH);height:calc(100vh - var(--topH));overflow:auto;display:flex;flex-direction:column}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.sidebar-head{padding:16px;border-bottom:1px solid var(--line);flex-shrink:0}
+.sidebar-head h2{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.sidebar-search{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;outline:none;background:#fafbfd;font-size:13px;transition:border .2s}
+.sidebar-search:focus{border-color:var(--gold);background:#fff}
+
+/* Filters accordion */
+.filter-section{border-bottom:1px solid var(--line);flex-shrink:0}
+.filter-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:none;border:0;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;transition:color .15s}
+.filter-toggle:hover{color:var(--ink)}
+.filter-toggle .arrow{transition:transform .2s}
+.filter-toggle.open .arrow{transform:rotate(180deg)}
+.filter-body{padding:0 16px 14px;display:none}
+.filter-body.open{display:block}
+.filter-select{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:7px 9px;font-size:13px;outline:none;background:#fff;cursor:pointer;margin-bottom:8px;transition:border .2s}
+.filter-select:focus{border-color:var(--gold)}
+.check-row{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.check-row input{accent-color:var(--gold);width:14px;height:14px;cursor:pointer}
+
+/* Nav list */
+.nav-list{flex:1;overflow:auto;padding:8px}
+.nav-list::-webkit-scrollbar{width:3px}
+.nav-list::-webkit-scrollbar-thumb{background:var(--line)}
+.nav-card{border:1px solid transparent;border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;margin-bottom:4px;transition:all .15s}
+.nav-card:hover{border-color:var(--line);background:#f8fafc}
+.nav-card.active{border-color:var(--gold);background:var(--gold-lt)}
+.nav-card .nc-name{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.nav-card.active .nc-name{color:var(--gold)}
+.nav-card .nc-sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-family:'Inter',sans-serif}
+.nav-card .nc-num{font-size:12px;font-family:'Inter',sans-serif;color:var(--blue);font-weight:500;margin-top:2px}
+
+/* ── MAIN TABLE ── */
+.main-panel{overflow:hidden;display:flex;flex-direction:column}
+.table-header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:sticky;top:var(--topH);z-index:5}
+.table-header h2{font-size:13px;font-weight:600;color:var(--ink2)}
+.table-meta{font-size:12px;color:var(--muted);font-family:'Inter',sans-serif}
+.table-wrap{overflow:auto;flex:1}
+.table-wrap::-webkit-scrollbar{height:6px;width:4px}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+table.emp{width:100%;border-collapse:collapse;min-width:560px}
+table.emp thead th{background:#f1f5f9;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-bottom:2px solid var(--line);text-align:left;cursor:pointer;white-space:nowrap;position:sticky;top:0;z-index:4;user-select:none;transition:color .15s}
+table.emp thead th:hover{color:var(--ink)}
+table.emp thead th .sort-icon{opacity:.4;margin-left:4px;display:inline-block;transition:opacity .15s}
+table.emp thead th:hover .sort-icon{opacity:1}
+table.emp tbody tr{cursor:pointer;border-bottom:1px solid var(--line);transition:background .1s}
+table.emp tbody tr:hover td{background:#f8fafc}
+table.emp tbody tr.row-active td{background:var(--gold-lt)!important}
+table.emp tbody tr.row-active{outline:2px solid var(--gold);outline-offset:-2px}
+table.emp tbody tr.hidden{display:none}
+table.emp td{padding:11px 16px;vertical-align:middle}
+
+/* 3 merged columns */
+.col-identity{min-width:200px}
+.col-contact{min-width:180px;font-family:'Inter',sans-serif}
+.col-place{min-width:160px}
+
+.identity-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.identity-en{font-size:12px;color:var(--muted);font-family:'Inter',sans-serif;margin-top:1px}
+.identity-post{display:inline-block;margin-top:5px;font-size:11px;font-weight:600;background:var(--blue-lt);color:var(--blue);padding:2px 8px;border-radius:999px;letter-spacing:.03em}
+.identity-post.red{background:#fef2f2;color:var(--red)}
+.identity-post.green{background:var(--green-lt);color:var(--green)}
+
+.contact-num{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.contact-email{font-size:11.5px;color:#1d4ed8;margin-top:3px;word-break:break-all}
+.contact-copy{display:inline-flex;align-items:center;gap:3px;margin-top:5px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 7px;font-size:11px;color:var(--muted);cursor:pointer;transition:all .15s}
+.contact-copy:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-lt)}
+
+.place-section{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.place-judge{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.place-loc{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:11px;color:var(--muted);font-family:'Inter',sans-serif}
+
+.badge-kaj{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:999px;font-size:10px;padding:1px 7px;font-weight:600;margin-left:5px;font-family:'Inter',sans-serif}
+.badge-fan{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:999px;font-size:10px;padding:1px 7px;font-weight:600;margin-left:5px;font-family:'Inter',sans-serif}
+
+mark{background:#fef08a;padding:0 2px;border-radius:2px;color:inherit}
+.match-active{outline:2px solid #f59e0b;border-radius:3px;background:#fde68a!important}
+
+/* ── DETAIL PANEL ── */
+.detail-panel{background:var(--surface);border-left:1px solid var(--line);position:sticky;top:var(--topH);height:calc(100vh - var(--topH));overflow:auto;display:flex;flex-direction:column}
+.detail-panel::-webkit-scrollbar{width:4px}
+.detail-panel::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.dp-head{padding:16px;border-bottom:1px solid var(--line);background:var(--bg);flex-shrink:0}
+.dp-head h2{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:var(--muted)}
+.dp-body{padding:16px;flex:1}
+.dp-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--muted);text-align:center;padding:32px;gap:12px}
+.dp-empty .empty-icon{width:48px;height:48px;background:var(--bg);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dp-avatar{width:56px;height:56px;background:linear-gradient(135deg,var(--gold) 0%,#c99630 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;margin-bottom:14px;flex-shrink:0}
+.dp-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:2px}
+.dp-en{font-size:13px;color:var(--muted);margin-bottom:12px;font-family:'Inter',sans-serif}
+.kv-grid{display:grid;gap:8px}
+.kv{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px}
+.kv b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.kv .val{font-size:13px;color:var(--ink);font-family:'Inter',sans-serif}
+.kv .val.np{font-family:'Noto Sans Devanagari',sans-serif;font-size:14px}
+.dp-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.dp-btn{display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:var(--surface);border-radius:var(--radius-sm);padding:7px 12px;font-size:12px;cursor:pointer;color:var(--ink2);transition:all .15s;font-weight:500}
+.dp-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-lt)}
+.dp-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dp-btn.primary:hover{background:var(--ink2)}
+.editable-field{border:1.5px dashed transparent;border-radius:6px;padding:2px 4px;cursor:text;transition:border .15s;min-width:60px;display:inline-block}
+.editable-field:focus{outline:none;border-color:var(--gold);background:#fffef5}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;z-index:9000;background:var(--ink);color:#fff;border-radius:var(--radius);padding:10px 16px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;font-size:13px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+
+/* ── DROPDOWN ── */
+.dropdown{position:fixed;z-index:3000;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:14px;width:260px;display:none}
+.dropdown.show{display:block}
+.dropdown h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px;font-weight:600}
+.dropdown label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.dropdown input[type=checkbox]{accent-color:var(--gold);width:14px;height:14px}
+.dropdown hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){
+  .layout{grid-template-columns:240px 1fr 260px}
+}
+@media(max-width:960px){
+  .detail-panel{display:none}
+  .layout{grid-template-columns:220px 1fr}
+}
+@media(max-width:660px){
+  :root{--topH:140px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .top-inner{grid-template-columns:1fr;gap:8px}
+  .brand-text h1{font-size:13px}
+}
+@media print{
+  body{padding-top:0}
+  .topbar,.sidebar,.detail-panel{display:none!important}
+  .layout{display:block}
+  .main-panel{overflow:visible}
+  table.emp thead th{background:#eee;position:static}
+  .table-header{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-logo">न्या</div>
+      <div class="brand-text">
+        <h1>काठमाडौँ जिल्ला अदालत — कर्मचारी विवरण</h1>
+        <small>Kathmandu District Court · Employee Directory</small>
+      </div>
+    </div>
+    <div class="search-zone">
+      <div class="search-wrap">
+        <span class="search-icon"><i data-lucide="search" style="width:16px;height:16px;color:rgba(255,255,255,.5)"></i></span>
+        <input id="globalSearch" placeholder="नाम, पद, मोबाइल, फाँट, कैफियत खोज्नुहोस् …" autocomplete="off">
+        <button class="search-clear" id="clearBtn" title="Clear"><i data-lucide="x" style="width:14px;height:14px"></i></button>
+      </div>
+      <div class="pill-row">
+        <span class="pill" id="visibleCount">— / —</span>
+        <span class="pill gold" id="matchCount">0 matches</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="firstBtn" title="First match"><i data-lucide="chevrons-left" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="prevBtn" title="Prev"><i data-lucide="chevron-left" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="nextBtn" title="Next"><i data-lucide="chevron-right" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="lastBtn" title="Last match"><i data-lucide="chevrons-right" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="optionsBtn" title="Search options"><i data-lucide="sliders-horizontal" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="csvBtn" title="Export CSV"><i data-lucide="download" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn" id="printBtn" title="Print"><i data-lucide="printer" style="width:15px;height:15px"></i></button>
+      <button class="icon-btn accent" id="pickBtn" title="Resume last position"><i data-lucide="bookmark" style="width:15px;height:15px"></i></button>
+    </div>
+  </div>
+</header>
+
+<div id="optionsMenu" class="dropdown">
+  <h4>Search Options</h4>
+  <div id="optionsBody"></div>
+</div>
+
+<div class="layout">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>Navigation <span id="navTotal" style="float:right;font-weight:400"></span></h2>
+      <input class="sidebar-search" id="navSearch" placeholder="Filter by name, post…">
+    </div>
+    <div class="filter-section">
+      <button class="filter-toggle" id="filterToggle"><span>Filters</span><span class="arrow"><i data-lucide="chevron-down" style="width:14px;height:14px"></i></span></button>
+      <div class="filter-body" id="filterBody"></div>
+    </div>
+    <div class="nav-list" id="navList"></div>
+  </aside>
+
+  <!-- MAIN TABLE -->
+  <main class="main-panel">
+    <div class="table-header">
+      <h2>कर्मचारी तालिका</h2>
+      <span class="table-meta" id="sortMeta">Column header क्लिक गरेर sort गर्नुहोस्</span>
+    </div>
+    <div class="table-wrap" id="tableWrap">
+      <table class="emp" id="empTable">
+        <thead>
+          <tr>
+            <th data-key="nameNepali" style="width:35%">कर्मचारी <span class="sort-icon"><i data-lucide="arrow-up-down" style="width:12px;height:12px"></i></span></th>
+            <th data-key="mobile" style="width:28%">सम्पर्क <span class="sort-icon"><i data-lucide="arrow-up-down" style="width:12px;height:12px"></i></span></th>
+            <th data-key="section" style="width:37%">फाँट / शाखा / स्थान <span class="sort-icon"><i data-lucide="arrow-up-down" style="width:12px;height:12px"></i></span></th>
+          </tr>
+        </thead>
+        <tbody id="empBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- RIGHT DETAIL -->
+  <aside class="detail-panel" id="detailPanel">
+    <div class="dp-head"><h2>विवरण</h2></div>
+    <div class="dp-body" id="detailBody">
+      <div class="dp-empty">
+        <div class="empty-icon"><i data-lucide="user" style="width:24px;height:24px;color:#cbd5e1"></i></div>
+        <div style="font-size:13px">कुनै कर्मचारी छान्नुहोस्</div>
+        <div style="font-size:12px">Click any row to view details</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast">
+  <i data-lucide="check-circle" style="width:16px;height:16px;color:#4ade80"></i>
+  <span id="toastText"></span>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const EMPLOYEES = [
+{id:'emp-001',serial:'1',section:'सरल',judgeOrBranch:'जि.न्या. श्री चुरामन खड्का',post:'इ.अ.',nameNepali:'भरत कुमार घिमिरे',nameEnglish:'Bharat Kumar Ghimire',mobile:'9841031525',email:'mudda1.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला',rawText:'इ.अ. भरत कुमार घिमिरे- 9841031525'},
+{id:'emp-002',serial:'1',section:'सरल',judgeOrBranch:'जि.न्या. श्री चुरामन खड्का',post:'शा.अ.',nameNepali:'सोफिया कुटु',nameEnglish:'Sofiya Kutu',mobile:'9860905914',email:'mudda1.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला',rawText:'शा.अ. सोफिया कुटु- 9860905914'},
+{id:'emp-003',serial:'1',section:'सरल',judgeOrBranch:'जि.न्या. श्री चुरामन खड्का',post:'ना.सु.',nameNepali:'सन्दिप के.सी.',nameEnglish:'Sandip K.C.',mobile:'9869939393',email:'mudda1.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला',rawText:'ना.सु. सन्दिप के.सी. – 9869939393'},
+{id:'emp-004',serial:'1',section:'सरल',judgeOrBranch:'जि.न्या. श्री चुरामन खड्का',post:'ना.सु.',nameNepali:'टेक बहादुर भण्डारी',nameEnglish:'Tek Bahadur Bhandari',mobile:'9847064776',email:'mudda1.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला',rawText:'ना.सु.टेक बहादुर भण्डारी-९८४७०६४७७६'},
+{id:'emp-005',serial:'1',section:'सरल',judgeOrBranch:'जि.न्या. श्री चुरामन खड्का',post:'क.अ.',nameNepali:'विवेक कुमार सिंह',nameEnglish:'Vivek Kumar Singh',mobile:'9863881298',email:'mudda1.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला',rawText:'क. अ. विवेक कुमार सिंह - 9863881298'},
+{id:'emp-006',serial:'2',section:'सरल',judgeOrBranch:'जि.न्या. डा. श्री दिवाकर भट्ट',post:'शा.अ.',nameNepali:'चन्दा बेल्वासे',nameEnglish:'Chanda Belbase',mobile:'9851138128',email:'mudda2.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला',rawText:'शा.अ. चन्दा बेल्वासे- 9851138128'},
+{id:'emp-007',serial:'2',section:'सरल',judgeOrBranch:'जि.न्या. डा. श्री दिवाकर भट्ट',post:'इ.अ.',nameNepali:'अस्मिता डाँगी',nameEnglish:'Asmita Dangi',mobile:'9843310798',email:'mudda2.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला',rawText:'इ.अ. अस्मिता डाँगी – 9843310798'},
+{id:'emp-008',serial:'2',section:'सरल',judgeOrBranch:'जि.न्या. डा. श्री दिवाकर भट्ट',post:'ना.सु.',nameNepali:'शेर बहादुर भुल',nameEnglish:'Sher Bahadur Bhul',mobile:'9863464700',email:'mudda2.dckathmandu@supremecourt.gov.np',remarks:'फाँटवाला',location:'चौथो भवनको पहिलो तला',rawText:'ना.सु. शेर बहादुर भुल (फाँटवाला) -9863464700'},
+{id:'emp-009',serial:'2',section:'सरल',judgeOrBranch:'जि.न्या. डा. श्री दिवाकर भट्ट',post:'क.अ.',nameNepali:'राजन शर्मा',nameEnglish:'Rajan Sharma',mobile:'9843027081',email:'mudda2.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला',rawText:'क. अ. राजन शर्मा - ९८४३०२७०८१'},
+{id:'emp-010',serial:'2',section:'सरल',judgeOrBranch:'जि.न्या. डा. श्री दिवाकर भट्ट',post:'डिठ्ठा',nameNepali:'बाबुराम आचार्य',nameEnglish:'Baburam Acharya',mobile:'9849104160',email:'mudda2.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला',rawText:'डिठ्ठा बाबुराम आचार्य– 9849104160'},
+{id:'emp-011',serial:'3',section:'सरल',judgeOrBranch:'जि.न्या. श्री उमानाथ गौतम',post:'शा.अ.',nameNepali:'दिपा पौडेल',nameEnglish:'Dipa Poudel',mobile:'986095585',email:'mudda3.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-012',serial:'3',section:'सरल',judgeOrBranch:'जि.न्या. श्री उमानाथ गौतम',post:'शा.अ.',nameNepali:'सुरुची हमाल',nameEnglish:'Suruchi Hamal',mobile:'9869617406',email:'mudda3.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-013',serial:'3',section:'सरल',judgeOrBranch:'जि.न्या. श्री उमानाथ गौतम',post:'ना.सु.',nameNepali:'आशुतोष दनुवार',nameEnglish:'Ashutosh Danuwar',mobile:'9863199053',email:'mudda3.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-014',serial:'4',section:'पारिवारिक',judgeOrBranch:'जि.न्या. श्री ईश्वर पराजुली',post:'इ.अ.',nameNepali:'श्रीराम भण्डारी',nameEnglish:'Shriram Bhandari',mobile:'9849939980',email:'mudda4.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-015',serial:'4',section:'पारिवारिक',judgeOrBranch:'जि.न्या. श्री ईश्वर पराजुली',post:'शा.अ.',nameNepali:'मेघनाथ उप्रेती',nameEnglish:'Meghnath Upreti',mobile:'9851248301',email:'mudda4.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-016',serial:'4',section:'पारिवारिक',judgeOrBranch:'जि.न्या. श्री ईश्वर पराजुली',post:'ना.सु.',nameNepali:'नारायण मुराउ',nameEnglish:'Narayan Murau',mobile:'9847536576',email:'mudda4.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-017',serial:'5',section:'पारिवारिक',judgeOrBranch:'जि.न्या. श्री पीताम्बर शर्मा',post:'शा.अ.',nameNepali:'भेषकुमारी अधिकारी',nameEnglish:'Bheshkumari Adhikari',mobile:'9851182813',email:'mudda5.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-018',serial:'5',section:'पारिवारिक',judgeOrBranch:'जि.न्या. श्री पीताम्बर शर्मा',post:'शा.अ.',nameNepali:'कविता प्रजापति',nameEnglish:'Kabita Prajapati',mobile:'9860850831',email:'mudda5.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-019',serial:'6',section:'अभियान',judgeOrBranch:'जि.न्या. श्री हरिप्रसाद कोइराला',post:'शा.अ.',nameNepali:'पद्मादेवी शर्मा',nameEnglish:'Padmadevi Sharma',mobile:'9845343401',email:'mudda6.dckathmandu@supremecourt.gov.np',remarks:'काज',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-020',serial:'6',section:'अभियान',judgeOrBranch:'जि.न्या. श्री हरिप्रसाद कोइराला',post:'ना.सु.',nameNepali:'गणेश शाही',nameEnglish:'Ganesh Shahi',mobile:'9864749083',email:'mudda6.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-021',serial:'7',section:'विशेष',judgeOrBranch:'जि.न्या. श्री ईश्वरी भण्डारी',post:'शा.अ.',nameNepali:'राधाकृष्ण रिजाल',nameEnglish:'Radhakrishna Rijal',mobile:'9851217871',email:'mudda7.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-022',serial:'7',section:'विशेष',judgeOrBranch:'जि.न्या. श्री ईश्वरी भण्डारी',post:'इ.अ.',nameNepali:'बबिता पौडेल',nameEnglish:'Babita Poudel',mobile:'9848290883',email:'mudda7.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-023',serial:'8',section:'विशेष',judgeOrBranch:'जि.न्या. श्री तेज बहादुर खड्का',post:'शा.अ.',nameNepali:'मिना अधिकारी',nameEnglish:'Mina Adhikari',mobile:'9841170365',email:'mudda8.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-024',serial:'8',section:'विशेष',judgeOrBranch:'जि.न्या. श्री तेज बहादुर खड्का',post:'शा.अ.',nameNepali:'प्रभा फ्युवा',nameEnglish:'Prabha Phyuwa',mobile:'9860792544',email:'mudda8.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-025',serial:'9',section:'विशेष',judgeOrBranch:'जि.न्या. श्री आत्मदेव जोशी',post:'शा.अ.',nameNepali:'कुमारी भजन सोडारी',nameEnglish:'Kumari Bhajan Sodari',mobile:'9849181019',email:'mudda9.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला'},
+{id:'emp-026',serial:'9',section:'विशेष',judgeOrBranch:'जि.न्या. श्री आत्मदेव जोशी',post:'तामेलदार',nameNepali:'कृष्ण नन्दन गुप्ता',nameEnglish:'Krishna Nandan Gupta',mobile:'9845474477',email:'mudda9.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला'},
+{id:'emp-027',serial:'10',section:'विशेष',judgeOrBranch:'जि.न्या. श्री सुदर्शन लामिछाने',post:'शा.अ.',nameNepali:'गजेन्द्र सिँह महर',nameEnglish:'Gajendra Singh Mahar',mobile:'9849001339',email:'mudda10.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला'},
+{id:'emp-028',serial:'11',section:'विशेष',judgeOrBranch:'जि.न्या. श्री खिमानन्द भुषाल',post:'शा.अ.',nameNepali:'शिव खतिवडा',nameEnglish:'Shiv Khatiwada',mobile:'9841067751',email:'mudda11.dckathmandu@supremecourt.gov.np',remarks:'काज',location:'चौथो भवनको भुई तला'},
+{id:'emp-029',serial:'12',section:'विशेष',judgeOrBranch:'जि.न्या. श्री चन्द्रकान्त पौडेल',post:'इ.अ.',nameNepali:'सोफिया थापा',nameEnglish:'Sofiya Thapa',mobile:'9861001905',email:'mudda12.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला'},
+{id:'emp-030',serial:'13',section:'विशेष',judgeOrBranch:'जि.न्या. श्री दण्डपाणि लामिछाने',post:'ना.सु.',nameNepali:'देउमान मुखिया',nameEnglish:'Deuman Mukhiya',mobile:'9849375740',email:'mudda13.dckathmandu@supremecourt.gov.np',remarks:'फाँटवाला',location:'चौथो भवनको भुई तला'},
+{id:'emp-031',serial:'14',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री माधवप्रसाद सुवेदी',post:'शा.अ.',nameNepali:'श्रीकृष्ण गौतम',nameEnglish:'Shrikrishna Gautam',mobile:'9847605237',email:'mudda14.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-032',serial:'15',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री मणिराम न्यौपाने',post:'शा.अ.',nameNepali:'निशा न्यौपाने',nameEnglish:'Nisha Neupane',mobile:'9851068588',email:'mudda15.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-033',serial:'16',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री बलराम लम्साल',post:'इ.अ.',nameNepali:'दिपकप्रसाद अधिकारी',nameEnglish:'Dipakprasad Adhikari',mobile:'9841233439',email:'mudda16.dckathmandu@supremecourt.gov.np',remarks:'काज',location:'चौथो भवनको पहिलो तला'},
+{id:'emp-034',serial:'17',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री बालकृष्ण वाग्ले',post:'शा.अ.',nameNepali:'विश्वराज कुँइकेल',nameEnglish:'Bishwaraj Kuinkel',mobile:'9841375579',email:'mudda17.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको दोस्रो तला'},
+{id:'emp-035',serial:'18',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री जगतबहादुर पौडेल',post:'ना.सु.',nameNepali:'उर्मिला शर्मा',nameEnglish:'Urmila Sharma',mobile:'9845106659',email:'mudda18.dckathmandu@supremecourt.gov.np',remarks:'फाँटवाला',location:'चौथो भवनको दोस्रो तला'},
+{id:'emp-036',serial:'19',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री तिलकबहादुर कार्की',post:'ना.सु.',nameNepali:'प्रशान्त काफ्ले',nameEnglish:'Prashant Kafle',mobile:'9841722166',email:'mudda19.dckathmandu@supremecourt.gov.np',remarks:'काज फाँटवाला',location:'चौथो भवनको दोस्रो तला'},
+{id:'emp-037',serial:'20',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री रामचन्द्र खड्का',post:'शा.अ.',nameNepali:'रिनजिन अंदु लामा',nameEnglish:'Rinjin Andu Lama',mobile:'9851157595',email:'mudda20.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको दोस्रो तला'},
+{id:'emp-038',serial:'21',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री ध्रुवराज कार्की',post:'शा.अ.',nameNepali:'रमेश खतिवडा',nameEnglish:'Ramesh Khatiwada',mobile:'9851228445',email:'mudda21.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको भुई तला'},
+{id:'emp-039',serial:'22',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री श्याम बिहारी मौर्य',post:'शा.अ.',nameNepali:'प्रमोद कुमार पोखरेल',nameEnglish:'Pramod Kumar Pokharel',mobile:'9843457424',email:'mudda22.dckathmandu@supremecourt.gov.np',remarks:'',location:'चौथो भवनको दोस्रो तला'},
+{id:'emp-040',serial:'23',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री ठाकुरप्रसाद खरेल',post:'शा.अ.',nameNepali:'पुष्पा पराजुली',nameEnglish:'Pushpa Parajuli',mobile:'9841830455',email:'mudda23.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको भुई तला'},
+{id:'emp-041',serial:'24',section:'सामान्य',judgeOrBranch:'जि.न्या. श्री विष्णुप्रसाद अवस्थी',post:'शा.अ.',nameNepali:'विनय फुयाल',nameEnglish:'Binay Phuyal',mobile:'9841391373',email:'mudda24.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको भुई तला'},
+{id:'emp-042',serial:'25',section:'सरल',judgeOrBranch:'जि.न्या. श्री आनन्दप्रसाद श्रेष्ठ',post:'इ.अ.',nameNepali:'तारानाथ रेग्मी',nameEnglish:'Taranath Regmi',mobile:'9841081552',email:'mudda25.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको भुई तला'},
+{id:'emp-043',serial:'26',section:'सरल',judgeOrBranch:'जि.न्या. श्री टेकबहादुर कार्की',post:'ना.सु.',nameNepali:'सरोज कोइराला',nameEnglish:'Saroj Koirala',mobile:'9842029954',email:'mudda26.dckathmandu@supremecourt.gov.np',remarks:'फाँटवाला',location:'दोस्रो भवनको भुई तला'},
+{id:'emp-044',serial:'27',section:'सरल',judgeOrBranch:'जि.न्या. श्री नवराज दुलाल',post:'शा.अ.',nameNepali:'अनुजा शर्मा',nameEnglish:'Anuja Sharma',mobile:'9849153675',email:'mudda27.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको दोस्रो तला'},
+{id:'emp-045',serial:'28',section:'सरल',judgeOrBranch:'जि.न्या. श्री हर्कबहादुर क्षेत्री',post:'इ.अ.',nameNepali:'तेजबहादुर राई',nameEnglish:'Tejbahadur Rai',mobile:'9840030162',email:'mudda28.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको दोस्रो तला'},
+{id:'emp-046',serial:'29',section:'सरल',judgeOrBranch:'जि.न्या. श्री तारादेवी महर्जन',post:'इ.अ.',nameNepali:'आदर्शकुमार सहनी',nameEnglish:'Adarsh Kumar Sahani',mobile:'9863451890',email:'mudda29.dckathmandu@supremecourt.gov.np',remarks:'काज',location:'दोस्रो भवनको दोस्रो तला'},
+{id:'emp-047',serial:'30',section:'सरल',judgeOrBranch:'जि.न्या. श्री रामचन्द्र शर्मा',post:'इ.अ.',nameNepali:'दीपा तिमसिना',nameEnglish:'Dipa Timsina',mobile:'9841399842',email:'mudda30.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोस्रो भवनको दोस्रो तला'},
+{id:'emp-048',serial:'31',section:'सरल',judgeOrBranch:'जि.न्या. श्री कृतबहादुर बोहरा',post:'शा.अ.',nameNepali:'दुर्गाकुमारी कार्की',nameEnglish:'Durgakumari Karki',mobile:'9856036604',email:'',remarks:'',location:'दोस्रो भवनको दोस्रो तला'},
+{id:'emp-049',serial:'1',section:'प्रशासन',judgeOrBranch:'प्रशासन शाखा',post:'स्रेस्तेदार',nameNepali:'घनेन्द्र अधिकारी',nameEnglish:'Ghanendra Adhikari',mobile:'9841276208',email:'admin.dckathmandu@supremecourt.gov.np',remarks:'',location:'दोश्रो भवन'},
+{id:'emp-050',serial:'2',section:'प्रशासन',judgeOrBranch:'प्रशासन शाखा',post:'शा.अ.',nameNepali:'दिपक कुमार श्रेष्ठ',nameEnglish:'Dipak Kumar Shrestha',mobile:'9841921630',email:'admin.dckathmandu@supremecourt.gov.np',remarks:'सूचना अधिकारी',location:'दोश्रो भवन'},
+{id:'emp-051',serial:'1',section:'फिराद/अभियोग शाखा',judgeOrBranch:'फिराद/अभियोग शाखा',post:'शाखा अधिकृत',nameNepali:'तिर्थराज शर्मा',nameEnglish:'Tirtharaj Sharma',mobile:'9841676027',email:'abhiyog.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-052',serial:'3',section:'फिराद/अभियोग शाखा',judgeOrBranch:'फिराद/अभियोग शाखा',post:'ना.सु.',nameNepali:'सुनिता कुमारी मगर',nameEnglish:'Sunita Kumari Magar',mobile:'9844063476',email:'abhiyog.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-053',serial:'1',section:'म्याद तामेली शाखा',judgeOrBranch:'म्याद तामेली शाखा',post:'शाखा अधिकृत',nameNepali:'सुनिल कुमार चौहान',nameEnglish:'Sunil Kumar Chauhan',mobile:'9843934792',email:'myad.dckathmandu@supremecourt.gov.np',remarks:'सुपरिवेक्षक',location:''},
+{id:'emp-054',serial:'11',section:'म्याद तामेली शाखा',judgeOrBranch:'म्याद तामेली शाखा',post:'डिठ्ठा',nameNepali:'बिना धरेल',nameEnglish:'Bina Dharel',mobile:'9841063460',email:'myad.dckathmandu@supremecourt.gov.np',remarks:'फिल्ड',location:''},
+{id:'emp-055',serial:'25',section:'म्याद तामेली शाखा',judgeOrBranch:'म्याद तामेली शाखा',post:'तामेलदार',nameNepali:'रामनरेश महतो',nameEnglish:'Ramnaresh Mahato',mobile:'9810055350',email:'myad.dckathmandu@supremecourt.gov.np',remarks:'फिल्ड',location:''},
+{id:'emp-056',serial:'1',section:'मेलमिलाप शाखा',judgeOrBranch:'मेलमिलाप शाखा',post:'ना.सु.',nameNepali:'उमा महत बस्नेत',nameEnglish:'Uma Mahat Basnet',mobile:'9841805526',email:'melmilap.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-057',serial:'1',section:'दर्ता चलानी',judgeOrBranch:'दर्ता चलानी',post:'डिठ्ठा',nameNepali:'सम्झना बराल',nameEnglish:'Samjhana Baral',mobile:'9843028817',email:'mudda.dckathmandu@supremecourt.gov.np',remarks:'चौथो भवन',location:'चौथो भवन'},
+{id:'emp-058',serial:'1',section:'लेखा शाखा',judgeOrBranch:'लेखा शाखा',post:'लेखा अधिकृत',nameNepali:'हरिकृष्ण देवकोटा',nameEnglish:'Harikrishna Devkota',mobile:'9841739132',email:'',remarks:'',location:''},
+{id:'emp-059',serial:'1',section:'अभिलेख शाखा',judgeOrBranch:'अभिलेख शाखा',post:'शाखा अधिकृत',nameNepali:'सूर्यप्रसाद दाहाल',nameEnglish:'Suryaprasad Dahal',mobile:'9852088032',email:'',remarks:'',location:''},
+{id:'emp-060',serial:'1',section:'तहसिल शाखा 1',judgeOrBranch:'तहसिल शाखा 1',post:'ना.सु.',nameNepali:'शेर बहादुर थापा',nameEnglish:'Sher Bahadur Thapa',mobile:'9848278411',email:'tahasil.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-061',serial:'3',section:'तहसिल शाखा 4',judgeOrBranch:'तहसिल शाखा 4',post:'डिठ्ठा',nameNepali:'रामकाजी पण्डित',nameEnglish:'Ramkaji Pandit',mobile:'9841860193',email:'tahasil.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-062',serial:'1',section:'मिसिल व्यवस्थापन',judgeOrBranch:'मिसिल व्यवस्थापन',post:'डिठ्ठा',nameNepali:'पदम बहादुर भण्डारी',nameEnglish:'Padam Bahadur Bhandari',mobile:'9841881007',email:'',remarks:'रमाना हुन बाँकी',location:''},
+{id:'emp-063',serial:'1',section:'फैसला कार्यान्वयन',judgeOrBranch:'फैसला कार्यान्वयन',post:'फै.का.अ',nameNepali:'धनबहादुर कार्की',nameEnglish:'Dhanbahadur Karki',mobile:'9851039385',email:'lagat.dckathmandu@supremecourt.gov.np',remarks:'',location:''},
+{id:'emp-064',serial:'1',section:'पुस्तकालय',judgeOrBranch:'पुस्तकालय',post:'पुस्तकालय सहायक',nameNepali:'अनुपमा उपाध्याय',nameEnglish:'Anupama Upadhyay',mobile:'9860314159',email:'',remarks:'',location:''}
+];
+
+// ─── NORMALIZER ──────────────────────────────────────────────────────────────
+const NN = {
+  vowelMap:{'ी':'ि','ू':'ु'}, sibilantMap:{'श':'स','ष':'स'}, nasalMap:{'ङ':'न','ण':'न','ञ':'न','ं':'न्'}, vaBaMap:{'व':'ब'},
+  numMap:{'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'},
+  norm(t){ if(!t)return''; let n=String(t).normalize('NFC').replace(/[\u200C\u200D]/g,''); for(const[f,r]of Object.entries({...this.vowelMap,...this.sibilantMap,...this.nasalMap,...this.vaBaMap,...this.numMap})) n=n.split(f).join(r); return n; },
+  normSearch(t,opts){ let s=this.norm(t); if(opts.ignoreSpacing) s=s.replace(/\s+/g,''); if(opts.ci) s=s.toLowerCase(); return s; }
+};
+function normDigits(t){ return String(t||'').replace(/[०-९]/g,d=>NN.numMap[d]||d).replace(/\s+/g,' ').trim(); }
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const state = {
+  rows:[], visible:[], activeId:null, sortKey:null, sortDir:1,
+  matches:[], matchIdx:0, filters:{},
+  opts:{ci:true, ignoreSpacing:true, nepaliNorm:true, highlight:true, filterRows:true,
+        nameOnly:false, mobileOnly:false, postOnly:false, sectionOnly:false}
+};
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function initials(name){ return String(name||'').split(/\s+/).filter(Boolean).map(w=>w[0]||'').slice(0,2).join('').toUpperCase(); }
+
+function rowText(row){
+  if(state.opts.nameOnly) return [row.nameNepali,row.nameEnglish].join(' ');
+  if(state.opts.mobileOnly) return row.mobile;
+  if(state.opts.postOnly) return row.post;
+  if(state.opts.sectionOnly) return [row.section,row.judgeOrBranch].join(' ');
+  return [row.nameNepali,row.nameEnglish,row.post,row.mobile,row.email,row.section,row.judgeOrBranch,row.remarks,row.location,row.rawText||''].join(' ');
+}
+function testQ(text,query){
+  if(!query) return true;
+  const t = NN.normSearch(text,state.opts);
+  const q = NN.normSearch(query,state.opts);
+  return t.includes(q);
+}
+function hl(text,q){
+  text=String(text??''); if(!q||!state.opts.highlight) return esc(text);
+  const t2=NN.normSearch(text,state.opts), q2=NN.normSearch(q,state.opts);
+  const idx=t2.indexOf(q2); if(idx<0) return esc(text);
+  let start=idx, end=idx+q2.length; if(end>text.length) end=text.length;
+  return esc(text.slice(0,start))+'<mark>'+esc(text.slice(start,end))+'</mark>'+esc(text.slice(end));
+}
+function passFilter(row){
+  const f=state.filters;
+  if(f.section&&row.section!==f.section) return false;
+  if(f.judge&&row.judgeOrBranch!==f.judge) return false;
+  if(f.post&&row.post!==f.post) return false;
+  if(f.location&&row.location!==f.location) return false;
+  if(f.kaj&&!String(row.remarks||row.rawText||'').includes('काज')) return false;
+  if(f.fantwala&&!String(row.remarks||row.rawText||'').includes('फाँटवाला')) return false;
+  return true;
+}
+function postClass(post){
+  const p=String(post||''); if(p.includes('इ.अ.')||p.includes('शाखा अधिकृत')) return 'red'; if(p.includes('ना.सु.')||p.includes('ना.सु')) return 'green'; return '';
+}
+
+// ─── SAVE / LOAD ─────────────────────────────────────────────────────────────
+function loadState(){
+  try{ const s=JSON.parse(localStorage.getItem('dck_state')||'{}'); state.activeId=s.activeId||null; state.filters=s.filters||{}; Object.assign(state.opts,s.opts||{}); }catch(e){}
+  const edits=JSON.parse(localStorage.getItem('dck_edits')||'{}');
+  state.rows=EMPLOYEES.map(r=>{ const nr={...r}; nr.mobile=normDigits(nr.mobile); if(edits[nr.id]) Object.assign(nr,edits[nr.id]); return nr; });
+}
+function saveState(){
+  localStorage.setItem('dck_state',JSON.stringify({activeId:state.activeId,filters:state.filters,opts:state.opts}));
+  toast('Saved ✓');
+}
+function saveEdit(row){
+  const edits=JSON.parse(localStorage.getItem('dck_edits')||'{}');
+  edits[row.id]={nameEnglish:row.nameEnglish,remarks:row.remarks,location:row.location};
+  localStorage.setItem('dck_edits',JSON.stringify(edits));
+}
+
+// ─── TOAST ───────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg){
+  $('toastText').textContent=msg; const t=$('toast');
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function renderNav(rows){
+  const q=$('navSearch').value.trim();
+  const list=rows.filter(r=>!q||testQ([r.nameNepali,r.nameEnglish,r.post,r.section].join(' '),q));
+  $('navTotal').textContent=list.length;
+  $('navList').innerHTML=list.map(r=>`
+    <div class="nav-card ${r.id===state.activeId?'active':''}" data-id="${r.id}">
+      <div class="nc-name">${hl(r.nameNepali,$('globalSearch').value)}</div>
+      <div class="nc-sub">${esc(r.nameEnglish)}</div>
+      <div class="nc-sub">${esc(r.post)}</div>
+      <div class="nc-num">${esc(r.mobile)}</div>
+    </div>`).join('')||'<div style="padding:20px;text-align:center;color:#94a3b8;font-size:13px">No items</div>';
+  $('navList').querySelectorAll('.nav-card').forEach(el=>el.addEventListener('click',()=>activate(el.dataset.id,true)));
+}
+
+// ─── FILTERS ─────────────────────────────────────────────────────────────────
+function buildFilters(){
+  const uniq=k=>[...new Set(state.rows.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ne'));
+  const sel=(key,label,vals)=>`<div style="margin-bottom:8px"><label style="font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px">${label}</label>
+    <select class="filter-select" data-filter="${key}"><option value="">— सबै —</option>${vals.map(v=>`<option ${state.filters[key]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;
+  $('filterBody').innerHTML=
+    sel('section','फाँट / शाखा',uniq('section'))+
+    sel('judge','न्यायाधीश / शाखा',uniq('judgeOrBranch'))+
+    sel('post','पद',uniq('post'))+
+    `<div style="margin-top:4px">
+      <label class="check-row"><input type="checkbox" data-filter="kaj" ${state.filters.kaj?'checked':''}> काज कर्मचारी मात्र</label>
+      <label class="check-row"><input type="checkbox" data-filter="fantwala" ${state.filters.fantwala?'checked':''}> फाँटवाला मात्र</label>
+    </div>`;
+  $('filterBody').querySelectorAll('select').forEach(s=>s.addEventListener('change',e=>{state.filters[e.target.dataset.filter]=e.target.value;applyAll();}));
+  $('filterBody').querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',e=>{state.filters[e.target.dataset.filter]=e.target.checked;applyAll();}));
+}
+
+// ─── TABLE ───────────────────────────────────────────────────────────────────
+function renderTable(rows){
+  const q=$('globalSearch').value;
+  $('empBody').innerHTML=rows.map(r=>{
+    const kajBadge=String(r.remarks||'').includes('काज')?'<span class="badge-kaj">काज</span>':'';
+    const fanBadge=String(r.remarks||'').includes('फाँटवाला')?'<span class="badge-fan">फाँटवाला</span>':'';
+    const pcls=postClass(r.post);
+    return `<tr id="row-${r.id}" data-id="${r.id}" class="${r.id===state.activeId?'row-active':''}">
+      <td class="col-identity">
+        <div class="identity-name">${hl(r.nameNepali,q)}${kajBadge}${fanBadge}</div>
+        <div class="identity-en">${hl(r.nameEnglish,q)}</div>
+        <span class="identity-post ${pcls}">${esc(r.post)}</span>
+      </td>
+      <td class="col-contact">
+        <div class="contact-num">${hl(r.mobile,q)}</div>
+        ${r.email?`<div class="contact-email">${esc(r.email.split('@')[0])}<wbr>@${esc(r.email.split('@')[1]||'')}</div>`:''}
+        <button class="contact-copy" data-copy="${r.id}"><i data-lucide="copy" style="width:11px;height:11px"></i> copy</button>
+      </td>
+      <td class="col-place">
+        <div class="place-section">${hl(r.section,q)}</div>
+        <div class="place-judge">${hl(r.judgeOrBranch,q)}</div>
+        ${r.location?`<div class="place-loc"><i data-lucide="map-pin" style="width:11px;height:11px"></i>${esc(r.location)}</div>`:''}
+      </td>
+    </tr>`;
+  }).join('')||`<tr><td colspan="3" style="padding:32px;text-align:center;color:#94a3b8;font-size:14px">No employees match the current filters.</td></tr>`;
+
+  $('empBody').querySelectorAll('tr[data-id]').forEach(tr=>tr.addEventListener('click',e=>{
+    if(!e.target.closest('button')) activate(tr.dataset.id,false);
+  }));
+  $('empBody').querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation(); copyRow(btn.dataset.copy);
+  }));
+  lucide.createIcons();
+}
+
+// ─── DETAIL ──────────────────────────────────────────────────────────────────
+function renderDetail(row){
+  if(!row){ $('detailBody').innerHTML=`<div class="dp-empty"><div class="empty-icon"><i data-lucide="user" style="width:24px;height:24px;color:#cbd5e1"></i></div><div style="font-size:13px">कुनै कर्मचारी छान्नुहोस्</div><div style="font-size:12px;margin-top:4px">Click any row to view details</div></div>`; lucide.createIcons(); return; }
+  const q=$('globalSearch').value;
+  $('detailBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="dp-avatar">${initials(row.nameNepali)}</div>
+      <div>
+        <div class="dp-name">${hl(row.nameNepali,q)}</div>
+        <div class="dp-en"><span class="editable-field" contenteditable="true" data-edit="nameEnglish" data-id="${row.id}">${esc(row.nameEnglish)}</span></div>
+        <span class="identity-post ${postClass(row.post)}" style="margin-top:6px;display:inline-block">${esc(row.post)}</span>
+      </div>
+    </div>
+    <div class="kv-grid">
+      <div class="kv"><b>मोबाइल</b><span class="val">${hl(row.mobile,q)}</span></div>
+      ${row.email?`<div class="kv"><b>Email</b><span class="val" style="font-size:12px;word-break:break-all">${esc(row.email)}</span></div>`:''}
+      <div class="kv"><b>फाँट / शाखा</b><span class="val np">${esc(row.section)}</span></div>
+      <div class="kv"><b>न्यायाधीश / शाखा प्रमुख</b><span class="val np">${esc(row.judgeOrBranch)}</span></div>
+      ${row.location?`<div class="kv"><b>स्थान</b><span class="val"><span class="editable-field" contenteditable="true" data-edit="location" data-id="${row.id}">${esc(row.location)}</span></span></div>`:''}
+      <div class="kv"><b>कैफियत</b><span class="val"><span class="editable-field" contenteditable="true" data-edit="remarks" data-id="${row.id}">${esc(row.remarks||'—')}</span></span></div>
+    </div>
+    <div class="dp-actions">
+      <button class="dp-btn" onclick="copyText('${row.mobile}')"><i data-lucide="phone" style="width:13px;height:13px"></i> मोबाइल copy</button>
+      ${row.email?`<button class="dp-btn" onclick="copyText('${row.email}')"><i data-lucide="mail" style="width:13px;height:13px"></i> Email copy</button>`:''}
+      <button class="dp-btn" onclick="copyRow('${row.id}')"><i data-lucide="clipboard" style="width:13px;height:13px"></i> सबै विवरण</button>
+    </div>`;
+  $('detailBody').querySelectorAll('.editable-field').forEach(el=>{
+    el.addEventListener('focus',()=>{ if(el.innerText==='—') el.innerText=''; });
+    el.addEventListener('blur',()=>{
+      const r=state.rows.find(x=>x.id===el.dataset.id);
+      if(r){ r[el.dataset.edit]=el.innerText.trim()||''; saveEdit(r); renderAll(false); }
+    });
+  });
+  lucide.createIcons();
+}
+
+// ─── SEARCH OPTIONS ──────────────────────────────────────────────────────────
+function buildOptionsMenu(){
+  const opts=[['ci','Case insensitive'],['ignoreSpacing','Ignore spacing'],['nepaliNorm','Nepali normalization'],['highlight','Highlight matches'],['filterRows','Hide non-matching rows'],['nameOnly','Name only'],['mobileOnly','Mobile only'],['postOnly','पद only'],['sectionOnly','फाँट only']];
+  $('optionsBody').innerHTML=opts.map(([k,l])=>`<label><input type="checkbox" data-opt="${k}" ${state.opts[k]?'checked':''}> ${l}</label>`).join('');
+  $('optionsBody').querySelectorAll('input').forEach(cb=>cb.addEventListener('change',e=>{state.opts[e.target.dataset.opt]=e.target.checked; buildOptionsMenu(); applyAll();}));
+}
+
+// ─── APPLY ALL ───────────────────────────────────────────────────────────────
+function applyAll(){
+  let rows=state.rows.filter(passFilter);
+  const q=$('globalSearch').value.trim();
+  if(q&&state.opts.filterRows) rows=rows.filter(r=>testQ(rowText(r),q));
+  if(state.sortKey) rows=[...rows].sort((a,b)=>String(a[state.sortKey]||'').localeCompare(String(b[state.sortKey]||''),'ne')*state.sortDir);
+  state.visible=rows;
+  state.matches=q?rows.filter(r=>testQ(rowText(r),q)).map(r=>r.id):[];
+  if(state.matchIdx>=state.matches.length) state.matchIdx=0;
+  if(!state.activeId||!rows.some(r=>r.id===state.activeId)) state.activeId=rows[0]?.id||null;
+  renderAll(false);
+}
+function renderAll(rebuild=true){
+  if(rebuild) buildFilters();
+  renderNav(state.visible);
+  renderTable(state.visible);
+  renderDetail(state.rows.find(r=>r.id===state.activeId));
+  $('visibleCount').textContent=`${state.visible.length} / ${state.rows.length}`;
+  $('matchCount').textContent=state.matches.length?`${state.matchIdx+1} / ${state.matches.length} matches`:`${state.matches.length} matches`;
+  $('matchCount').style.display=state.matches.length?'':'none';
+}
+
+// ─── ACTIVATE ────────────────────────────────────────────────────────────────
+function activate(id,scroll=true){
+  state.activeId=id;
+  localStorage.setItem('dck_lastId',id);
+  document.querySelectorAll('.row-active').forEach(x=>x.classList.remove('row-active'));
+  document.querySelectorAll('.nav-card.active').forEach(x=>x.classList.remove('active'));
+  const tr=$('row-'+id); if(tr){ tr.classList.add('row-active'); if(scroll) tr.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  document.querySelectorAll(`.nav-card[data-id="${id}"]`).forEach(n=>n.classList.add('active'));
+  renderDetail(state.rows.find(r=>r.id===id));
+  localStorage.setItem('dck_state',JSON.stringify({activeId:state.activeId,filters:state.filters,opts:state.opts}));
+  $('visibleCount').textContent=`${state.visible.length} / ${state.rows.length}`;
+}
+
+// ─── NAV CONTROLS ────────────────────────────────────────────────────────────
+function navMatch(dir){ if(!state.matches.length) return; state.matchIdx=(state.matchIdx+dir+state.matches.length)%state.matches.length; activate(state.matches[state.matchIdx],true); $('matchCount').textContent=`${state.matchIdx+1} / ${state.matches.length} matches`; }
+function firstMatch(){ if(!state.matches.length) return; state.matchIdx=0; activate(state.matches[0],true); }
+function lastMatch(){ if(!state.matches.length) return; state.matchIdx=state.matches.length-1; activate(state.matches[state.matchIdx],true); }
+function pickLast(){ const id=localStorage.getItem('dck_lastId')||state.activeId; if(id&&state.rows.some(r=>r.id===id)){ activate(id,true); toast('Last position restored'); } else toast('No saved position'); }
+
+// ─── COPY ────────────────────────────────────────────────────────────────────
+function copyText(t){ navigator.clipboard?.writeText(t||''); toast('Copied!'); }
+function copyRow(id){ const r=state.rows.find(x=>x.id===id); if(!r) return; copyText(`${r.nameNepali} (${r.nameEnglish})\n${r.post}\n${r.mobile}\n${r.email||''}\n${r.section} — ${r.judgeOrBranch}\n${r.location||''}`); }
+
+// ─── CSV ─────────────────────────────────────────────────────────────────────
+function exportCSV(){
+  const heads=['नाम नेपाली','नाम अंग्रेजी','पद','मोबाइल','Email','फाँट / शाखा','न्यायाधीश / शाखा','कैफियत','स्थान'];
+  const keys=['nameNepali','nameEnglish','post','mobile','email','section','judgeOrBranch','remarks','location'];
+  const csv=[heads.join(','),...state.visible.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); a.download='kathmandu_court_employees.csv'; a.click();
+}
+
+// ─── FILTER TOGGLE ───────────────────────────────────────────────────────────
+function setupFilterToggle(){
+  $('filterToggle').addEventListener('click',()=>{
+    const body=$('filterBody'); const isOpen=body.classList.contains('open');
+    body.classList.toggle('open',!isOpen); $('filterToggle').classList.toggle('open',!isOpen);
+  });
+}
+
+// ─── SORT ────────────────────────────────────────────────────────────────────
+function setupSort(){
+  document.querySelector('table.emp thead').addEventListener('click',e=>{
+    const th=e.target.closest('th[data-key]'); if(!th) return;
+    const k=th.dataset.key; state.sortDir=state.sortKey===k?-state.sortDir:1; state.sortKey=k;
+    $('sortMeta').textContent=`Sorted by ${th.textContent.trim()} ${state.sortDir>0?'▲':'▼'}`;
+    applyAll();
+  });
+}
+
+// ─── OPTIONS MENU ────────────────────────────────────────────────────────────
+function setupOptionsMenu(){
+  $('optionsBtn').addEventListener('click',e=>{
+    e.stopPropagation(); const m=$('optionsMenu'); const r=e.target.closest('button').getBoundingClientRect();
+    m.style.top=(r.bottom+8)+'px'; m.style.right=(window.innerWidth-r.right)+'px'; m.classList.toggle('show');
+  });
+  document.addEventListener('click',e=>{ if(!e.target.closest('#optionsMenu')&&!e.target.closest('#optionsBtn')) $('optionsMenu').classList.remove('show'); });
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function init(){
+  loadState();
+  buildFilters();
+  buildOptionsMenu();
+  setupFilterToggle();
+  setupSort();
+  setupOptionsMenu();
+  $('globalSearch').addEventListener('input',applyAll);
+  $('navSearch').addEventListener('input',()=>renderNav(state.visible));
+  $('clearBtn').addEventListener('click',()=>{ $('globalSearch').value=''; applyAll(); });
+  $('firstBtn').addEventListener('click',firstMatch);
+  $('prevBtn').addEventListener('click',()=>navMatch(-1));
+  $('nextBtn').addEventListener('click',()=>navMatch(1));
+  $('lastBtn').addEventListener('click',lastMatch);
+  $('csvBtn').addEventListener('click',exportCSV);
+  $('printBtn').addEventListener('click',()=>window.print());
+  $('pickBtn').addEventListener('click',pickLast);
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey&&e.key.toLowerCase()==='f'){ e.preventDefault(); $('globalSearch').focus(); $('globalSearch').select(); }
+    else if(e.key==='Enter'&&document.activeElement===$('globalSearch')){ e.preventDefault(); e.shiftKey?navMatch(-1):navMatch(1); }
+    else if(e.key==='Escape'){ $('globalSearch').value=''; applyAll(); $('optionsMenu').classList.remove('show'); }
+    else if(e.ctrlKey&&e.key.toLowerCase()==='s'){ e.preventDefault(); saveState(); }
+  });
+  state.visible=[...state.rows];
+  applyAll();
+  if(state.activeId) setTimeout(()=>activate(state.activeId,false),80);
+  lucide.createIcons();
+}
+init();
+</script>
+</body>
+</html>
