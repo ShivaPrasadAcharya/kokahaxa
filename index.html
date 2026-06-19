@@ -1,82 +1,655 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>काठमाडौँ जिल्ला अदालत — कर्मचारी विवरण</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.400.0/font/lucide.min.css"/>
 <style>
-:root{--ink:#0f172a;--muted:#64748b;--line:#d8dee8;--bg:#f8fafc;--surface:#fff;--brand:#0f172a;--gold:#b8862a;--gold2:#fff7e6;--blue:#1d4ed8;--red:#dc2626;--green:#166534;--shadow:0 12px 28px rgba(15,23,42,.10);--radius:14px;}
-*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Mangal","Kalimati",Arial,sans-serif;font-size:14px;line-height:1.55} button,input,select{font:inherit}
-.topbar{position:sticky;top:0;z-index:50;background:var(--brand);color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow)}
-.top-inner{display:grid;grid-template-columns:1.2fr 1.6fr auto;gap:14px;align-items:center;padding:12px 18px;max-width:1600px;margin:auto}
-.brand h1{font-size:18px;margin:0;font-weight:800} .brand small{opacity:.72;font-family:Arial,sans-serif;font-size:12px}
-.searchBox{position:relative} .searchBox input{width:100%;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.10);color:#fff;padding:0 46px 0 18px;outline:none} .searchBox input::placeholder{color:rgba(255,255,255,.55)} .searchBox button{position:absolute;right:7px;top:6px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
-.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end} .btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:10px;padding:8px 11px;cursor:pointer} .btn:hover{background:rgba(255,255,255,.17)} .btn.gold{background:var(--gold);color:#111827;border-color:var(--gold);font-weight:700}
-.stats{display:flex;gap:8px;align-items:center;margin-top:6px;font-family:Arial,sans-serif;font-size:12px} .pill{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);border-radius:999px;padding:3px 9px}
-.layout{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 70px)}
-.sidebar{position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto;background:#fff;border-right:1px solid var(--line);padding:14px} .sidebar h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-.side-search{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none;margin-bottom:10px} .side-search:focus{border-color:var(--gold)}
-.tabs{display:grid;gap:7px;margin:12px 0} .tab{width:100%;text-align:left;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 11px;cursor:pointer;color:var(--ink)} .tab.active{background:var(--gold2);border-color:var(--gold);color:#8a5b09;font-weight:800} .tab b{display:block} .tab span{font-size:12px;color:var(--muted)}
-.navlist{display:grid;gap:5px} .navitem{border:1px solid transparent;border-radius:10px;padding:8px 9px;cursor:pointer;background:#fff} .navitem:hover{border-color:var(--line);background:#f8fafc} .navitem.active{border-color:var(--gold);background:var(--gold2)} .navitem .n1{font-weight:700;font-size:13px} .navitem .n2{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.main{min-width:0;padding:18px} .doc-head{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;box-shadow:0 3px 12px rgba(15,23,42,.05);text-align:center} .doc-head h2{font-size:26px;margin:0 0 4px} .doc-head h3{font-size:18px;margin:0;color:#334155}
-.table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 12px rgba(15,23,42,.05);margin-bottom:20px} .card-title{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#f1f5f9;border-bottom:1px solid var(--line);padding:12px 14px} .card-title h2{margin:0;font-size:17px} .card-title small{color:var(--muted);font-family:Arial,sans-serif}
-.table-wrap{overflow:auto;max-height:calc(100vh - 190px)} table{width:100%;border-collapse:collapse} th{position:sticky;top:0;z-index:2;background:#e8edf5;color:#0f172a;border:1px solid #cbd5e1;padding:10px 9px;text-align:center;font-weight:800;white-space:nowrap} td{border:1px solid #d4dbe6;padding:8px 9px;vertical-align:top;background:#fff} tr:hover td{background:#fffdf3} tr.rowActive td{background:#fff7d6!important;outline:2px solid #eab308;outline-offset:-2px} .line{margin:0 0 3px} .muted{color:var(--muted)}
-.t1 td:nth-child(2){color:var(--red);font-weight:800;text-align:center;min-width:150px} .t1 td:nth-child(1){font-weight:800;text-align:center;min-width:90px} .t1 td:nth-child(4){text-align:center;min-width:110px} .t1 td:nth-child(3){min-width:520px}
-.t2 td:nth-child(1){font-weight:800;color:#334155;min-width:160px} .t2 td:nth-child(2){text-align:center;font-family:Arial,sans-serif;min-width:60px} .t2 td:nth-child(3){font-weight:700;min-width:120px} .t2 td:nth-child(4){font-weight:700;min-width:180px} .t2 td:nth-child(5){font-family:Arial,sans-serif;font-weight:700;min-width:130px} .t2 td:nth-child(6){min-width:190px}
-.email{color:#0b63ce;font-weight:800;text-decoration:underline} .phone{font-family:Arial,sans-serif;font-weight:700} .en-name{font-family:Arial,sans-serif;color:#475569;font-weight:600;white-space:nowrap} mark{background:#fde68a;color:inherit;padding:0 2px;border-radius:3px} .hidden{display:none!important}
-.toast{position:fixed;right:18px;bottom:18px;background:#111827;color:white;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;z-index:90} .toast.show{opacity:1;transform:none}
-@media(max-width:900px){.top-inner{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.table-wrap{max-height:none}}
-@media print{.topbar,.sidebar{display:none!important} .layout{display:block} .main{padding:0} .doc-head,.table-card{border:0;box-shadow:none} .table-wrap{max-height:none;overflow:visible} th{position:static} body{background:#fff;font-size:12px}}
+:root{
+  --ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--surface:#fff;
+  --brand:#1e293b;--brand2:#0f172a;--gold:#b8862a;--gold-lt:#fef9ec;--gold-mid:#f5d680;
+  --blue:#2563eb;--red:#dc2626;--green:#16a34a;--amber:#d97706;
+  --radius:12px;--radius-lg:16px;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 4px 12px rgba(15,23,42,.10),0 2px 4px rgba(15,23,42,.06);
+  --shadow-lg:0 10px 30px rgba(15,23,42,.12),0 4px 8px rgba(15,23,42,.06);
+  --topbar-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Mangal","Kalimati",Arial,sans-serif;font-size:14px;line-height:1.6}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--brand);
+  border-bottom:2px solid var(--gold);
+  height:var(--topbar-h);
+  display:flex;align-items:center;
+  box-shadow:0 2px 16px rgba(15,23,42,.25);
+}
+.top-inner{
+  width:100%;max-width:1800px;margin:auto;
+  display:grid;grid-template-columns:auto 1fr auto;
+  gap:16px;align-items:center;padding:0 20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-emblem{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold) 0%,#e8a82a 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.brand-emblem .lucide{width:22px;height:22px;stroke:#111827;stroke-width:2}
+.brand-text h1{font-size:16px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.brand-text small{font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,.5);display:block;margin-top:1px}
+
+.search-wrap{position:relative}
+.search-wrap input{
+  width:100%;height:40px;
+  background:rgba(255,255,255,.10);
+  border:1.5px solid rgba(255,255,255,.18);
+  border-radius:999px;
+  color:#fff;padding:0 44px 0 42px;
+  outline:none;transition:.15s border-color;
+  font-size:14px;
+}
+.search-wrap input::placeholder{color:rgba(255,255,255,.45)}
+.search-wrap input:focus{border-color:var(--gold);background:rgba(255,255,255,.15)}
+.search-wrap .si{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.search-wrap .si .lucide{width:18px;height:18px;stroke:#fff;stroke-width:2}
+.search-wrap .btn-clr{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:.15s opacity;
+}
+.search-wrap .btn-clr .lucide{width:14px;height:14px;stroke-width:2.5}
+.search-wrap.has-value .btn-clr{opacity:1}
+.search-wrap .btn-clr:hover{background:rgba(255,255,255,.24)}
+
+.top-actions{display:flex;gap:6px;align-items:center}
+.pill-stat{
+  font-family:Arial,sans-serif;font-size:11px;font-weight:700;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  border-radius:999px;padding:4px 10px;color:rgba(255,255,255,.85);white-space:nowrap;
+}
+.pill-stat.gold{background:rgba(184,134,42,.25);border-color:rgba(184,134,42,.4);color:var(--gold-mid)}
+.tbtn{
+  height:36px;padding:0 14px;
+  border:1.5px solid rgba(255,255,255,.18);border-radius:9px;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.9);
+  cursor:pointer;display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;transition:.15s all;white-space:nowrap;
+}
+.tbtn .lucide{width:16px;height:16px;stroke-width:2}
+.tbtn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.tbtn.gold{background:var(--gold);color:#111827;border-color:var(--gold)}
+.tbtn.gold:hover{background:#c8942e}
+.tbtn-icon{
+  width:36px;height:36px;padding:0;
+  border:1.5px solid rgba(255,255,255,.18);border-radius:9px;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.15s all;
+}
+.tbtn-icon .lucide{width:17px;height:17px;stroke-width:2}
+.tbtn-icon:hover{background:rgba(255,255,255,.18)}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:300px 1fr;max-width:1800px;margin:auto;min-height:calc(100vh - var(--topbar-h))}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:sticky;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));
+  overflow:hidden;display:flex;flex-direction:column;
+  background:#fff;border-right:1px solid var(--line);
+}
+.sb-head{padding:14px 14px 10px;border-bottom:1px solid var(--line)}
+.sb-head h2{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sb-search{
+  width:100%;height:34px;border:1.5px solid var(--line);border-radius:8px;
+  padding:0 10px 0 34px;outline:none;background:var(--bg);
+  font-size:13px;transition:.15s border-color;
+}
+.sb-search:focus{border-color:var(--gold)}
+.sb-search-wrap{position:relative}
+.sb-search-wrap .lucide{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);stroke-width:2;pointer-events:none}
+
+.sb-tabs{padding:10px 10px 0;display:flex;flex-direction:column;gap:5px}
+.sb-tab{
+  border:1.5px solid transparent;border-radius:10px;padding:9px 11px;
+  cursor:pointer;background:transparent;text-align:left;color:var(--ink);
+  transition:.15s all;display:flex;align-items:center;gap:9px;
+}
+.sb-tab .tab-icon{width:30px;height:30px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s background}
+.sb-tab .tab-icon .lucide{width:16px;height:16px;stroke:var(--muted);stroke-width:2}
+.sb-tab .tab-text b{display:block;font-size:13px;font-weight:700}
+.sb-tab .tab-text span{font-size:11px;color:var(--muted);font-family:Arial,sans-serif}
+.sb-tab:hover{background:var(--bg);border-color:var(--line)}
+.sb-tab.active{background:var(--gold-lt);border-color:var(--gold)}
+.sb-tab.active .tab-icon{background:rgba(184,134,42,.15)}
+.sb-tab.active .tab-icon .lucide{stroke:var(--gold)}
+.sb-tab.active .tab-text b{color:#8a5b09}
+.sb-tab.active .tab-text span{color:#a0722a}
+
+.sb-divider{height:1px;background:var(--line);margin:6px 14px}
+.sb-nav-head{padding:8px 14px 6px;display:flex;align-items:center;justify-content:space-between}
+.sb-nav-head h2{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sb-nav-count{font-family:Arial,sans-serif;font-size:11px;color:var(--muted)}
+.navlist{flex:1;overflow-y:auto;padding:0 8px 12px;display:flex;flex-direction:column;gap:3px}
+.navlist::-webkit-scrollbar{width:4px}
+.navlist::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.navitem{
+  border:1.5px solid transparent;border-radius:9px;padding:8px 9px;
+  cursor:pointer;background:transparent;transition:.12s all;
+}
+.navitem:hover{background:var(--bg);border-color:var(--line)}
+.navitem.active{background:var(--gold-lt);border-color:var(--gold)}
+.navitem .n1{font-weight:700;font-size:12.5px;margin-bottom:1px}
+.navitem .n2{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navitem.hidden{display:none}
+
+/* ── MAIN ── */
+.main{min-width:0;padding:20px 22px;overflow-y:auto}
+
+.court-banner{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:22px 24px;margin-bottom:18px;
+  box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;gap:18px;
+}
+.banner-seal{
+  width:58px;height:58px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,#1e293b 0%,#334155 100%);
+  display:flex;align-items:center;justify-content:center;
+}
+.banner-seal .lucide{width:30px;height:30px;stroke:var(--gold);stroke-width:1.5}
+.banner-text h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.banner-text p{font-size:14px;color:var(--muted);margin-top:2px}
+.banner-chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{
+  display:flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:8px;font-size:12px;font-weight:600;font-family:Arial,sans-serif;
+  border:1px solid;
+}
+.chip.blue{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.chip.green{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.chip.gold{background:var(--gold-lt);border-color:var(--gold-mid);color:#92400e}
+.chip .lucide{width:13px;height:13px;stroke-width:2.5}
+
+/* ── TABLE CARDS ── */
+.table-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+  overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:20px;
+}
+.card-hdr{
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);border-bottom:1px solid var(--line);
+  padding:13px 16px;gap:12px;
+}
+.card-hdr-left{display:flex;align-items:center;gap:10px}
+.card-hdr-icon{
+  width:32px;height:32px;border-radius:8px;background:#fff;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+}
+.card-hdr-icon .lucide{width:17px;height:17px;stroke:#475569;stroke-width:2}
+.card-hdr h2{font-size:15px;font-weight:800}
+.card-hdr-right{display:flex;align-items:center;gap:8px}
+.badge{
+  font-family:Arial,sans-serif;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:999px;
+}
+.badge.gray{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+
+.table-wrap{overflow:auto;max-height:calc(100vh - 200px)}
+.table-wrap::-webkit-scrollbar{width:5px;height:5px}
+.table-wrap::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+table{width:100%;border-collapse:collapse}
+th{
+  position:sticky;top:0;z-index:2;
+  background:#e8edf5;color:#1e293b;
+  border:1px solid #cbd5e1;padding:10px 10px;
+  text-align:center;font-weight:800;font-size:13px;white-space:nowrap;
+}
+td{border:1px solid #dde3ec;padding:9px 10px;vertical-align:top;background:#fff;font-size:13.5px}
+tr:hover td{background:#fafbfc}
+tr.rowActive td{background:#fef9ec!important;outline:2px solid var(--gold);outline-offset:-2px}
+tr.hidden{display:none}
+
+.line{margin:0 0 3px}
+.muted{color:var(--muted);font-size:12px}
+.phone{font-family:Arial,sans-serif;font-weight:700;color:#1e40af}
+.email-link{color:#0b63ce;font-weight:700;word-break:break-all}
+.en-name{font-family:Arial,sans-serif;color:#64748b;font-size:12px;margin-left:2px}
+mark{background:#fde68a;color:inherit;padding:0 2px;border-radius:3px}
+
+.t1 td:nth-child(1){font-weight:800;text-align:center;min-width:90px}
+.t1 td:nth-child(2){color:var(--red);font-weight:800;text-align:center;min-width:150px}
+.t1 td:nth-child(3){min-width:480px}
+.t1 td:nth-child(4){text-align:center;min-width:120px;color:#475569;font-size:13px}
+.t2 td:nth-child(1){font-weight:800;color:#334155;min-width:160px}
+.t2 td:nth-child(2){text-align:center;font-family:Arial,sans-serif;min-width:60px}
+.t2 td:nth-child(3){font-weight:700;min-width:120px}
+.t2 td:nth-child(4){min-width:180px}
+.t2 td:nth-child(5){font-family:Arial,sans-serif;font-weight:700;color:#1e40af;min-width:130px}
+.t2 td:nth-child(6){min-width:160px;color:#475569}
+
+/* location pill */
+.loc-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11.5px;background:#f1f5f9;border:1px solid #e2e8f0;
+  border-radius:6px;padding:2px 7px;color:#475569;
+}
+.loc-pill .lucide{width:11px;height:11px;stroke-width:2.5}
+
+/* search options popover */
+.search-opts{
+  position:fixed;right:16px;top:calc(var(--topbar-h) + 8px);z-index:200;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-lg);padding:14px 16px;min-width:250px;
+  display:none;
+}
+.search-opts.show{display:block}
+.search-opts h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.opt-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;cursor:pointer}
+.opt-row input{width:15px;height:15px;accent-color:var(--gold);cursor:pointer}
+
+/* toast */
+.toast{
+  position:fixed;right:18px;bottom:20px;
+  background:#1e293b;color:#fff;
+  padding:10px 16px;border-radius:10px;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(6px);
+  transition:.2s;z-index:300;display:flex;align-items:center;gap:8px;font-size:13px;
+}
+.toast.show{opacity:1;transform:none}
+.toast .lucide{width:16px;height:16px;stroke:#4ade80;stroke-width:2.5}
+
+/* no results */
+.no-results{
+  text-align:center;padding:48px 24px;color:var(--muted);
+}
+.no-results .lucide{width:40px;height:40px;stroke:var(--line);stroke-width:1.5;margin-bottom:12px;display:block;margin-left:auto;margin-right:auto}
+.no-results p{font-size:14px}
+
+@media(max-width:900px){
+  .top-inner{grid-template-columns:auto 1fr}
+  .top-actions{display:none}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .table-wrap{max-height:none}
+  .court-banner{flex-wrap:wrap}
+  .banner-chips{margin-left:0}
+}
+@media print{
+  .topbar,.sidebar,.search-opts,.toast{display:none!important}
+  .layout{display:block}
+  .main{padding:0}
+  .table-wrap{max-height:none;overflow:visible}
+  th{position:static}
+  body{background:#fff}
+}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="top-inner"><div class="brand"><h1 id="pageTitle"></h1><small>Document tables included exactly from uploaded .docx</small><div class="stats"><span class="pill" id="rowCount">—</span><span class="pill" id="matchCount">0 matches</span></div></div><div class="searchBox"><input id="q" placeholder="सबै तालिकामा खोज्नुहोस्…"><button id="clearSearch" title="Clear">×</button></div><div class="actions"><button class="btn" id="prevBtn">‹ Prev</button><button class="btn" id="nextBtn">Next ›</button><button class="btn" id="printBtn">Print</button><button class="btn gold" id="csvBtn">CSV</button></div></div></header>
-<div class="layout"><aside class="sidebar"><h2>Tables</h2><input id="navFilter" class="side-search" placeholder="Navigation filter…"><div class="tabs" id="tabs"></div><h2>Rows</h2><div id="navlist" class="navlist"></div></aside><main class="main"><section class="doc-head"><h2 id="court"></h2><h3 id="docDate"></h3></section><div id="tables"></div></main></div><div class="toast" id="toast"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-emblem">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>काठमाडौँ जिल्ला अदालत</h1>
+        <small>कर्मचारी विवरण — २०८३।०१।१७</small>
+      </div>
+    </div>
+    <div class="search-wrap" id="searchWrap">
+      <span class="si"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+      <input id="q" placeholder="नाम, फाँट, मोबाइल नम्बर खोज्नुहोस्…" autocomplete="off"/>
+      <button class="btn-clr" id="clearSearch" title="Clear">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="top-actions">
+      <span class="pill-stat" id="rowCount">— rows</span>
+      <span class="pill-stat gold" id="matchCount">0 matches</span>
+      <button class="tbtn-icon" id="prevBtn" title="Previous match">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="tbtn-icon" id="nextBtn" title="Next match">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="tbtn" id="optBtn">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+        विकल्प
+      </button>
+      <button class="tbtn" id="printBtn">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        प्रिन्ट
+      </button>
+      <button class="tbtn gold" id="csvBtn">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CSV
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH OPTIONS POPOVER -->
+<div class="search-opts" id="searchOpts">
+  <h3>खोज विकल्पहरू</h3>
+  <label class="opt-row"><input type="checkbox" data-opt="contains" checked> समावेश (Contains)</label>
+  <label class="opt-row"><input type="checkbox" data-opt="equals"> बराबर (Equals)</label>
+  <label class="opt-row"><input type="checkbox" data-opt="regex"> Regex</label>
+  <label class="opt-row"><input type="checkbox" data-opt="ignoreSpacing" checked> स्पेस अनदेखा</label>
+  <label class="opt-row"><input type="checkbox" data-opt="nepaliNorm" checked> नेपाली सामान्यीकरण</label>
+  <label class="opt-row"><input type="checkbox" data-opt="caseInsensitive" checked> Case-insensitive</label>
+  <label class="opt-row"><input type="checkbox" data-opt="filterRows" checked> पङ्क्ति फिल्टर</label>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <h2>तालिका</h2>
+      <div class="sb-tabs" id="sbTabs"></div>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-nav-head">
+      <h2>पङ्क्तिहरू</h2>
+      <span class="sb-nav-count" id="navCount"></span>
+    </div>
+    <div class="sb-search-wrap" style="padding:4px 8px 6px">
+      <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="navFilter" class="sb-search" placeholder="पङ्क्ति फिल्टर…"/>
+    </div>
+    <div id="navlist" class="navlist"></div>
+  </aside>
+
+  <main class="main">
+    <!-- Court Banner -->
+    <div class="court-banner">
+      <div class="banner-seal">
+        <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="banner-text">
+        <h2>काठमाडौँ जिल्ला अदालत</h2>
+        <p>कर्मचारी विवरण — मिति २०८३।०१।१७</p>
+      </div>
+      <div class="banner-chips">
+        <span class="chip blue">
+          <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="chipT1">फाँट: —</span>
+        </span>
+        <span class="chip green">
+          <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="chipT2">शाखा: —</span>
+        </span>
+        <span class="chip gold">
+          <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          सर्वोच्च न्यायालय
+        </span>
+      </div>
+    </div>
+
+    <div id="tables"></div>
+    <div id="noResults" class="no-results" style="display:none">
+      <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <p id="noResultsMsg">कुनै नतिजा भेटिएन।</p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">
+  <svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
 <script>
-const DOC_PARAS = ["काठमाडौँ जिल्ला अदालत", "कर्मचारी विवरण  मिति २०८3।01।17"];
-const TABLES = [{"title": "फाँट / इजलास विवरण", "rows": [["फाँट", "मा.न्या.ज्यू", "कर्मचारीको नाम, थर, पद, मोबाइल नम्बर", "कैफियत"], ["1 सरल", "जि.न्या.\nश्री चुरामन खड्का", "इ.अ. भरत कुमार घिमिरे - 9841031525\nशा.अ. सोफिया कुटु - 9860905914\nना.सु. सन्दिप के.सी. – 9869939393\nना.सु.टेक बहादुर भण्डारी-९८४७०६४७७६\nक.अ. विवेक कुमार सिंह - 9863881298\nडिठ्ठा रोशन सोनार (काज) - 9818717081\n(का.स. – फाँट-1, 5 र 21 हेर्ने गरी)\nEmail id: mudda1.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["२ सरल", "जि.न्या.\nडा. श्री दिवाकर\nभट्ट", "शा.अ. चन्दा बेल्वासे - 9851138128\nइ.अ. अस्मिता डाँगी – 9843310798\nना.सु. शेर बहादुर भुल (फाँटवाला) -9863464700 (208२.11.05)\nक.अ. राजन शर्मा - ९८४३०२७०८१\nडिठ्ठा बाबुराम आचार्य – 9849104160\nडिठ्ठा प्रवेश अर्याल-9867205681\nडिठ्ठा देवराज उपाध्याय – 9860205608 (रमाना हुन बाँकी)\nका.स.(करार) विष्णुमाया तामाङ्ग – 9860214475 (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda2.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["3 सरल", "जि.न्या.\nश्री उमानाथ गौतम", "शा.अ. दिपा पौडेल – 986095585\nशा.अ. सुरुची हमाल – 9869617406\nना.सु. आशुतोष दनुवार- ९८६३१९९०५३\nक.अ. मन्दिरा महर्जन - 9841760728\nडिठ्ठा प्रकाश दाहाल - 9843772694\nडिठ्ठा विजय खवास - 9861963630\nका.स.(करार) सरला भण्डारी - 9840275602 (फाँट-1, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda3.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["4 पारिवारिक", "जि.न्या.\nश्री ईश्वर पराजुली", "इ.अ. श्रीराम भण्डारी - 9849939980\nशा.अ. मेघनाथ उप्रेती – 9851248301\nना.सु. नारायण मुराउ - 9847536576\nना.सु. बिष्णु प्रसाद पन्थी – 9847163768\nना.सु.गणेश आचार्य- ९८५८३२००८७\nक.अ.(करार) टेकु खत्री - 9841110586\nडिठ्ठा (करार) प्रतिभा भुषाल - 9849557809\nका.स.(करार) रिता चौधरी - 9860256113\nEmail id: mudda4.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["5 पारिवारिक", "जि.न्या.\nश्री पीताम्बर शर्मा", "शा.अ. भेषकुमारी अधिकारी (पौडेल) – 9851182813\nशा.अ. कविता प्रजापति (९८६०८५०८३१)\nक.अ. बिनोद थापा – ९८४६१०२५०६\nडिठ्ठा मुक्तिनाथ खनाल - 9865361008\nडिठ्ठा (करार) कमला पोख्रेल - 9846362795\nका.स.(करार) मनिका सिटौला – 9841884716 - (फाँट-1, 5 र 21 समेत हेर्ने गरी)\nEmail id: mudda5.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["6 अभियान", "जि.न्या.\nश्री हरिप्रसाद कोइराला", "शा.अ.(काज) पद्मादेवी शर्मा - 9845343401\nना.सु. गणेश शाही – 9864749083 (2082।11।05)\nना.सु.(काज) पुष्पा थापा - 9844042966\nडिठ्ठा अनिता विष्ट - 9847393922\nडिठ्ठा (करार) धनकुमारी बुढाथोकी – 9749353956\nका.स. (फाँट-३, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda6.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["7 विशेष", "जि.न्या.\nश्री ईश्वरी भण्डारी", "शा.अ. राधाकृष्ण रिजाल - 9851217871\nइ.अ. बबिता पौडेल - 9848290883\nना.सु. गणेश भट्टराई (फाँटवाला) - 9860352883 (2081.08.05)\nना.सु.ज्योति रेग्मी-9841674011\nडिठ्ठा प्रेमप्रकाश खडका – 9866037540\nडिठ्ठा ओमलाल यादव-9815287142\nका.स.(करार) संगिता श्रेष्ठ - 9841691872 (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda7.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["8 विशेष", "जि.न्या.\nश्री तेज बहादुर खड्का", "शा.अ. मिना अधिकारी - 9841170365\nशा.अ. प्रभा फ्युवा - 9860792544\nना.सु.राजन कुमार खड्का (फाँटवाला) - 9842899172 (2082.04.07)\nना.सु. झविन्द्र गैरै - (9843150473)\nक.अ.(करार) आर्जु राणा – 9851344645\nतामेलदार भवनाथ खतिवडा- 9841414125\nका.स. (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda8.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["9 विशेष", "जि.न्या.\nश्री आत्मदेव जोशी", "शा.अ. कुमारी भजन सोडारी - 9849181019\nशा.अ. सम्झना पौडेल - 9849098673\nना.सु. झविन्द्र भट्टराई - 9869448237\nक.अ.(करार) मिसु राणा -9849425184\nतामेलदार लक्ष्मी श्रेष्ठ- 9867365816\nतामेलदार कृष्ण नन्दन गुप्ता - 9845474477\nका.स. विष्णु बहादुर तामाङ -9845247626 (फाँट-३, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda9.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["10 विशेष", "जि.न्या.\nश्री सुदर्शन लामिछाने", "शा.अ. गजेन्द्र सिँह महर - 9849001339\nई.अ. संजिता तामाङ -9861919529\nना.सु. श्री गमानसिंह वि.क. - 9763645228\n(208२.08.2१)\nक.अ. सन्तोष तामाङ -9840054826\nडिठ्ठा किशोर पुरी - 9843921301\nडिठ्ठा लता न्यौपाने – 9847387103\nका.स. (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id:mudda10.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["11 विशेष", "जि.न्या.\nश्री खिमानन्द भुषाल", "शा.अ शिव खतिवडा (काज) - 9841067751\nइ.अ. अनन्या जोशी (काज) - 9866509470\nना.सु. नवजीवन नेपाल (फाँटवाला) 9860300073 (2082.03.03)\nक.अ.(करार) सुशिला पन्थी - 9849229215\nडिठ्ठा विनय ढकाल - 9840796302\nडिठ्ठा प्रकाश भण्डारी - 9849526488\nका.स.(करार) भगवती थापा – 9865365622 (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id:mudda11.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["12 विशेष", "जि.न्या.\nश्री चन्द्रकान्त पौडेल", "शा.अ.\nइ.अ. सोफिया थापा -9861001905\nना.सु. अग्नीराज जोशी - 9848415224\nना.सु. मनिषा अधिकारी – 9860655030\nक.अ. रोशन लामिछाने - 9860479166\nडिठ्ठा समिक्षा के.सी. कार्की - 9803110483\nका.स.(काज) विश्वनाथ सिंखडा – 9841159489 - (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id: mudda12.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["13 विशेष", "जि.न्या.\nश्री दण्डपाणि लामिछाने", "इ.अ. प्रकाश ढकाल-9840066289\nइ.अ. सुस्मिता सापकोटा-9849907826\nना.सु. देउमान मुखिया (फाँटवाला)-9849375740\n(मिति 2082।12।30 देखि)\nडिठ्ठा महेश सागर खनाल - 9861684005\nडिठ्ठा युवराज अधिकारी - 9741838001\nडिठ्ठा मेघनाथ गौतम – 9844790270\nका.स.(करार) रमेश तामाङ्ग – 9841816516 - (फाँट-1३, 1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda13.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["14 सामान्य", "जि.न्या.\nश्री माधवप्रसाद सुवेदी", "शा.अ. श्रीकृष्ण गौतम - 9847605237\nशा.अ. सुस्मिता अंगाई - 9849812415\nना.सु. खगेन्द्र प्रसाद आचार्य (फाँटवाला) - 9868150252\nक.अ. प्रकाश वि.क. - 9848440675\nडिठ्ठा रामकृष्ण दनुवार-9803577456\nडिठ्ठा (करार) प्रज्ञा न्यौपाने – 9843804818\nका.स. (फाँट-1३,1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda14.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["15 सामान्य", "जि.न्या.\nश्री मणिराम न्यौपाने", "शा.अ. निशा न्यौपाने - 9851068588\nई.अ. चक्रबहादुर रसाइली सुनुवार - 9860886645\nना.सु. कृष्ण ढकाल (फाँटवाला) - 9848087625 (2081.12.07)\nक.अ.(करार) बिमल बुढाथोकी – 9861281195\nडिठ्ठा शशि भुषण यादव-9819612540\nडिठ्ठा उमेश सापकोटा - 9860236081\nEmail id: mudda15.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["16 सामान्य", "जि.न्या.\nश्री बलराम लम्साल", "इ.अ. दिपकप्रसाद अधिकारी (काज) - 9841233439\nई.अ. बन्दना मिश्र - 9849799940\nना.सु. नबल किशोर साह (फाँटवाला) 9841115877 (2081.09.11)\nना.सु. रमा जोशी - 9860914956\nतामेलदार सिर्जना श्रेष्ठ- 9846157740\nतामेलदार परशुराम प्रसाद पण्डित – 9840091645\nका.स.(करार) मैयादेवी थारु- 9823501227 - (फाँट-1३, 1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda16.dckathmandu@supremecourt.gov.np", "चौथो भवनको पहिलो तला"], ["17 सामान्य", "जि.न्या.\nश्री बालकृष्ण वाग्ले", "शा.अ. विश्वराज कुँइकेल - 9841375579\nइ.अ. दुर्गा लक्ष्मी चौधरी - 9847088008\nना.सु. पवित्र लिम्बु - 9840633299\nडिठ्ठा नरेश के.सी. - 9851238282\nडिठ्ठा भरतप्रसाद शर्मा -9858056859\nडिठ्ठा(करार) भक्तराज घिमिरे- 9808829458\nका.स.(करार) आदित्य चौधरी- 9700173074 (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda17.dckathmandu@supremecourt.gov.np", "चौथो भवनको दोस्रो तला"], ["18 सामान्य", "जि.न्या.\nश्री जगतबहादुर पौडेल", "इ.अ. साधना देउवा- 9868592834\nइ.अ. सानुमाया विश्वकर्मा- 9845295599\nना.सु. उर्मिला शर्मा (फाँटवाला)- 9845106659-(2082.04.)\nडिठ्ठा दिलकुमारी छन्त्याल – 9823220083\nडिठ्ठा लक्ष्मण कंडेल-9840790400\nडिठ्ठा दीपा खुलाल (काज) 9863489841\nका.स.(करार) कमला चौलागाईँ – 9860232149 (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda18.dckathmandu@supremecourt.gov.np", "चौथो भवनको दोस्रो तला"], ["19 सामान्य", "जि.न्या.\nश्री तिलकबहादुर कार्की", "इ.अ. रबिनकुमार रजक - 9849496449\nशा.अ. शारदादेवी सिग्देल - 9841229817\nना.सु. प्रशान्त काफ्ले (काज) 9841722166 (फाँटवाला) (2081.05.19)\nना.सु. रामेश्वर सापकोटा - ९८६९९८४९०९\nडिठ्ठा पदम गुरुङ्ग - 9841761593\nडिठ्ठा चन्द्रकला अर्याल- 9867028457\nका.स. (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda19.dckathmandu@supremecourt.gov.np", "चौथो भवनको दोस्रो तला"], ["20 सामान्य", "जि.न्या.\nश्री रामचन्द्र खड्का", "शा.अ. रिनजिन अंदु लामा- 9851157595\nशा.अ. सुस्मिता अर्याल – 9863027524\nना.सु. भावना चपाईँ – 9864735443\nडिठ्ठा ज्ञान बहादुर थापा - 9847105473\nडिठ्ठा आब्या कुमारी यादव- 9847395984\nका.स.(करार) फुलमाया श्रेष्ठ-9818836671 (कोठा नं.15 को इजलास समेत हेर्ने गरी)\nEmail id: mudda20.dckathmandu@supremecourt.gov.np", "चौथो भवनको दोस्रो तला"], ["21\nसामान्य", "जि.न्या.\nश्री ध्रुवराज कार्की", "शा.अ. रमेश खतिवडा – 9851228445\nशा.अ. नारायणी खड्का (काज)- 9843302195\nना.सु. पुष्प राज खनाल - 9841518044\nना.सु. दिनेश प्रसाद देवकोटा - 9848401309\nक.अ.(करार) दिपेन्द्र श्रेष्ठ-9848422277\nडिठ्ठा भुपेन्द्र अछामी- ९८४९७९२२९२\nका.स. केशव कुमार अधिकारी -9841654591 - (फाँट-1, 5 र 21 समेत हेर्ने गरी)\nEmail id: mudda21.dckathmandu@supremecourt.gov.np", "चौथो भवनको भुई तला"], ["22 सामान्य", "जि.न्या.\nश्री श्याम बिहारी मौर्य", "शा.अ. प्रमोद कुमार पोखरेल 9843457424\nशा.अ.\nना.सु. पुजा शर्मा – 9863034123\nना.सु. कमलराज शर्मा - 9863487100\nडिठ्ठा (करार) उर्मिला न्यौपाने - 9845818980\nक.अ. (करार) सरिता पोखरेल - 9806782000\nका.स.(करार) माया घर्ती- 9864001999 - (कोठा नं.1६ को इजलास समेत हेर्ने गरी)\nEmail id: mudda22.dckathmandu@supremecourt.gov.np", "चौथो भवनको दोस्रो तला"], ["23 सामान्य", "जि.न्या.\nश्री ठाकुरप्रसाद खरेल", "शा.अ. पुष्पा पराजुली 9841830455\nशा.अ. रामशंकर उपाध्याय- 9848302066\nना.सु. शान्ता खतिवडा(फाँटवाला) – 9849146004 (2082.12.08)\nडिठ्ठा (काज) डिल्लीराम आचार्य - 9807943796\nडिठ्ठा पार्वती थापा - 9840131318\nडिठ्ठा श्यामसुन्दर महतो - 9817284272\nका.स.(करार) कुमारी मगरनी – 9844363023 - (कोठा नं.26 को इजलास समेत हेर्ने गरी)\nEmail id: mudda23.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको भुई तला"], ["24 सामान्य", "जि.न्या.\nश्री विष्णुप्रसाद अवस्थी", "शा.अ. विनय फुयाल - 9841391373\nशा.अ. दीपक बस्याल - 9841391373\nना.सु. राजन कुमार राई (फाँटवाला) - 9842935179 (2081.09)\nक.अ.(करार) अद्वितीय राज आचार्य – 9845050993\nतामेलदार मिना भुजेल – 9768751028\nडिठ्ठा(करार) मनिता श्रेष्ठ- 9745811191\nका.स.(करार) सुनिता कुमाल -9849485514-(कोठा नं.25 को इजलास समेत हेर्ने गरी)\nEmail id: mudda24.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको भुई तला"], ["25 सरल", "जि.न्या.\nश्री आनन्दप्रसाद श्रेष्ठ", "इ.अ. तारानाथ रेग्मी- 9841081552\nशा.अ. जनार्दन घिमिरे 9849599855\nना.सु. सुनिता कुमारी साह 9862914181\nडिठ्ठा ललित कार्की – 9862834469\nतामेलदार सरीता पहरी-9843092923\nका.स.(करार) भगवती तिमल्सिना - 9841547902(कोठा नं.24 को इजलास समेत हेर्ने गरी)\nEmail id: mudda25.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको भुई तला"], ["26 सरल", "जि.न्या.\nश्री टेकबहादुर कार्की", "इ.अ. राधा भुषाल (काज)- 9849072503\nशा.अ.\nना.सु. सरोज कोइराला (फाँटवाला)-9842029954 - 2082.4\nक.अ.(करार) शर्मिला नेपाल -9849152802\nडिठ्ठा संझा कुमारी यादव - 9865283621\nडिठ्ठा हिम्मत बोहरा- 9865565439\nका.स.(करार) बिन्दुकुमारी थारू -9869625932 - (कोठा नं.22 को इजलास समेत हेर्ने गरी)\nEmail id: mudda26.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको भुई तला"], ["27 सरल", "जि.न्या.\nश्री नवराज दुलाल", "शा.अ. अनुजा शर्मा- 9849153675\nना.सु. देवकी विष्ट (फाँटवाला)-9840553177\nक.अ. दिपक खतिवडा-9841836287\nक.अ. सुरोज श्रेष्ठ - 9813327458\nडिठ्ठा रबिना जुग्जाली - 9762786537\nका.स.(करार) सुष्मा भण्डारी - 9809623844 - (कोठा नं.19 को इजलास समेत हेर्ने गरी)\nEmail id: mudda27.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको दोस्रो तला"], ["28 सरल", "जि.न्या.\nश्री हर्कबहादुर क्षेत्री", "इ.अ. तेजबहादुर राई - 9840030162\nशा.अ. गीता तिमल्सिना - 9847029312\nना.सु. नारायण प्रसाद सेढाई (फाँटवाला)-9846066637\nना.सु. शुसिल मगर – 9843605095\nक.अ.(करार) रजनी सुवेदी - 9867647781\nतामेलदार थानेश्वर वली -9844811337 ( रमाना हुन बाँकी)\nडिठ्ठा रौशन कुमार कुशवाहा – 9804217964\nका.स. भोजराज खत्री-9863800224\n(कोठा नं.20 को इजलास समेत हेर्ने गरी)\nEmail id: mudda28.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको दोस्रो तला"], ["29 सरल", "जि.न्या.\nश्री तारादेवी महर्जन", "इ.अ. आदर्श कुमार सहनी (काज) - 9863451890\nशा.अ. अर्पणा कुवँर - 9860888750\nना.सु. गणेश के.सी. - 9843779883\nना.सु. सन्त बहादुर बस्नेत - 9841815989\nडिठ्ठा मनिष कुमार यादव-9840248946\nका.स.(करार) शुसिला श्रेष्ठ-9846702943 (कोठा नं.21 को इजलास समेत हेर्ने गरी)\nEmail id: mudda29.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको दोस्रो तला"], ["30 सरल", "जि.न्या.\nश्री रामचन्द्र शर्मा", "इ.अ.दीपा तिमसिना: 9841399842\nशा.अ. मुस्ताक अहमद खान: ९८४३६३०२७७\nना.सु. पार्वता कुमारी सापकोटा(फाँटवाला) - 9841633333 (2082।04।07)\nना.सु. दिक्षा श्रेष्ठ – 9847820011\nडिठ्ठा रमेश कुमार पुरी - 9808749538\nडिठ्ठा महेश खड्का - 9860540075\nका.स.(करार) तारा बहादुर तामाङ – 9849426146 (कोठा नं.17 को इजलास समेत हेर्ने गरी)\nEmail id: mudda30.dckathmandu@supremecourt.gov.np", "दोस्रो भवनको दोस्रो तला"], ["31 सरल", "जि.न्या.\nश्री कृतबहादुर बोहरा", "शा.अ. दुर्गा कुमारी कार्की - 9856036604\nइ.अ.\nना.सु निरन्जन उप्रेती (फाँटवाला) 9844128195 (2081.08.12)\nना.सु.विदुर पोखरेल-9841244200\nना.सु. राजु घिमिरे-9841461763\nडिठ्ठा प्रेमराज पाण्डे -9862076932\nका.स.(करार) वेदकुमारी श्रेष्ठ -9849260170 (कोठा नं.1८ को इजलास समेत हेर्ने गरी)", "दोस्रो भवनको दोस्रो तला"], ["32", "जि.न्या.\nश्री रेशराज शर्मा", "शा.अ. प्रविन राई- 9851218100\nशा.अ.\nक.अ. (करार) रेखा लम्साल -9841587592\nका.स.", ""], ["33", "जि.न्या.\nश्री कोशलेश्वर ज्ञवाली", "इ.अ. बिमला कोइराला 9840814471\nशा.अ.\nक.अ.(करार) गिता भट्टराई रेग्मी - 9841363173\nका.स.", ""], ["34", "जि.न्या.\nश्री मोना सिंह", "शा.अ. रुपा कायष्ठ -9843878367\nशा.अ.\nडिठ्ठा- अमनदास कथवनिया-9807857948\nका.स.", ""], ["35", "जि.न्या.\nश्री बिमला रेग्मी", "शा.अ. शा.अ. बिकाशविक्रम सिंह - 9851308977\nशा.अ.\nना.सु. ओम प्रकाश न्यौपाने - 9860478999\nका.स.", ""], ["3६", "जि.न्या.\nश्री महेन्द्रबहादुर कार्की", "इ.अ. बन्दना धिमाल (काज)- 9862191126\nशा.अ.\nना.सु. आकाश हमाल 9847662172\nका.स.", ""], ["37", "जि.न्या.\nश्री नारायण सापकोटा", "शा.अ. शा.अ. उर्वशी घिमिरे - 9841646015\nशा.अ.\nना.सु. शेर बहादुर वि.क. -9768389288\nका.स.", ""], ["38", "जि.न्या.\nश्री प्रतिमा कुमारी पोखरेल भट्टराई", "शा.अ. बसन्त प्रसाद न्यौपाने (९८४७२६०१६०)\nना.सु. टिका प्रसाद भट्टराई - 9842598261\nक.अ.\nका.स.", ""], ["39", "जि.न्या.\nश्री शिवप्रसाद पराजुली", "शा.अ. विमला शाह-9849160201\nशा.अ.\nडिठ्ठा भुवन पन्थी- 9843521505\nका.स.", ""], ["40", "जि.न्या.\nश्री नारदप्रसाद भट्टराई", "शा.अ. राजेन्द्र जोशी - 9858422422\nशा.अ.\nक.अ. मान सिंह बडाल- 9866301541\nका.स.", ""], ["41", "जि.न्या.\nश्री शिशिरकुमार यादव", "शा.अ.\nशा.अ.\nक.अ.\nका.स.", ""], ["42", "जि.न्या.\nश्री शिव प्रसाद आचार्य", "शा.अ.\nशा.अ.\nक.अ.\nका.स.", ""], ["43", "जि.न्या.\nश्री गोपाल बहादुर भट्टराई", "शा.अ.\nशा.अ.\nक.अ.\nका.स.", ""]]}, {"title": "शाखा / कर्मचारी विवरण", "rows": [["शाखा", "सि.नं.", "पद", "नाम", "मोवाइल नं.", "कैफियत"], ["प्रशासन", "1", "स्रेस्तेदार\n(उपसचिव)", "घनेन्द्र अधिकारी", "9841276208", ""], ["प्रशासन", "2", "शा.अ.", "दिपक कुमार श्रेष्ठ", "9841921630", "सूचना अधिकारी"], ["प्रशासन", "३", "डिठ्ठा", "प्रतिभा रिजाल", "9840677521", ""], ["प्रशासन", "४", "डिठ्ठा", "सन्तोष भण्डारी", "9860230822", ""], ["प्रशासन", "५", "का.स.(करार)", "चिन्तादेवी ठाकुर", "9865068669", ""], ["प्रशासन", "6", "का.स.(करार)", "अनिस नेपाल", "9861967392", "श्रेस्तेदार कक्ष"], ["प्रशासन", "7", "चौकिदार", "दशरथ थारु", "9865655582", ""], ["प्रशासन", "admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com", "admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com", "admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com", "admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com", "admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com"], ["दोश्रो भवन सुपरीवेक्षक", "१", "शा.अ.", "धर्मराज रिजाल", "9841033355", ""], ["", "", "", "", "", ""], ["योजना, अनुगमन तथा निरीक्षण", "1", "शा.अ.", "हेमन्त भट्टराई", "9858030989", ""], ["योजना, अनुगमन तथा निरीक्षण", "", "", "", "", ""], ["योजना, अनुगमन तथा निरीक्षण", "", "", "", "", ""], ["फिराद/अभियोग\nशाखा", "1.", "शाखा अधिकृत", "तिर्थराज शर्मा", "9841676027", ""], ["फिराद/अभियोग\nशाखा", "२.", "", "", "", ""], ["फिराद/अभियोग\nशाखा", "3", "ना.सु.", "सुनिता कुमारी मगर", "9844063476", ""], ["फिराद/अभियोग\nशाखा", ".", "", "", "", ""], ["फिराद/अभियोग\nशाखा", "4", "डिठ्ठा", "नारद दाहाल", "9841074273", ""], ["फिराद/अभियोग\nशाखा", "5", "तामेलदार", "चक्र बहादुर के.सी.", "९८४७६९२४१७", "गोला समेत"], ["फिराद/अभियोग\nशाखा", "6", "डिठ्ठा", "दिनेश अर्याल", "9840112667", ""], ["फिराद/अभियोग\nशाखा", "7", "डिठ्ठा", "लक्ष्मी भण्डारी", "9865914066", ""], ["फिराद/अभियोग\nशाखा", "8.", "डिठ्ठा (करार)", "रुम कला रेग्मी", "9846504025", "ई-मेल समेत"], ["फिराद/अभियोग\nशाखा", "9.", "का.स.(करार)", "उमेश अधिकारी", "9849562341", ""], ["फिराद/अभियोग\nशाखा", "10.", "का.स.", "चनवीर पुतुवार", "9866034823", ""], ["फिराद/अभियोग\nशाखा", ".", "", "", "", ""], ["फिराद/अभियोग\nशाखा", "", "", "", "", ""], ["फिराद/अभियोग\nशाखा", "abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np", "abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np", "abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np", "abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np", ""], ["पेशी व्यवस्थापन शाखा", "पेशी व्यवस्थापन शाखा", "ना.सु.", "कृष्णप्रसाद पोखरेल\n(रमाना हुन बाँकी)", "9842482025", "फिराद समेत"], ["", "", "", "", "", ""], ["विशेष प्रकृतिका\nनिवेदन शाखा", "१.", "", "", "", "सुपरिवेक्षक"], ["विशेष प्रकृतिका\nनिवेदन शाखा", "२.", "डिठ्ठा", "संजितप्रसाद कडरिया", "9817222500", "दर्ता विवाह"], ["विशेष प्रकृतिका\nनिवेदन शाखा", "3.", "तामेलदार(करार)", "सरोज भण्डारी", "9846038764", "अ.वा."], ["विशेष प्रकृतिका\nनिवेदन शाखा", "", "", "", "", ""], ["विशेष प्रकृतिका\nनिवेदन शाखा", "awa.dckathmandu@supremecourt.gov.np", "awa.dckathmandu@supremecourt.gov.np", "awa.dckathmandu@supremecourt.gov.np", "awa.dckathmandu@supremecourt.gov.np", ""], ["नाप नक्शा", "1", "सर्भेक्षक", "मिन प्रसाद मिश्र", "9843499266", ""], ["नाप नक्शा", "2", "सर्भेक्षक", "मिलन श्रेष्ठ", "9840122922", ""], ["नाप नक्शा", "3", "सर्भेक्षक(काज)", "हेमन्त भट्ट", "9868896893", ""], ["नाप नक्शा", "4", "सर्भेक्षक(काज)", "उमा खत्री", "9864686833", ""], ["नाप नक्शा", "५", "सर्भेक्षक(काज)", "सिर्जना कुमारी थारु", "9868107666", ""], ["", "", "", "", "", ""], ["म्याद तामेली\nशाखा", "1", "शाखा अधिकृत", "सुनिल कुमार चौहान", "9843934792\n9851402276", "सुपरिवेक्षक"], ["म्याद तामेली\nशाखा", "२", "ना.सु.", "उषा खतिवडा", "9842842012", "फाँटवाला"], ["म्याद तामेली\nशाखा", "3", "ना.सु.", "रेनु कार्की", "9843721288", "फाँट"], ["म्याद तामेली\nशाखा", "4", "तामेलदार", "हेमकुमार बस्नेत", "९८१३७१९३२७", "फाँट"], ["म्याद तामेली\nशाखा", "5", "डिठ्ठा", "बिमला ढकाल", "9842664938", "फाँट"], ["म्याद तामेली\nशाखा", "6", "तामेलदार", "संजिपकुमार पटेल", "9843597013", "फाँट"], ["म्याद तामेली\nशाखा", "7", "तामेलदार", "अस्मिता कुमारी धामी", "9848995163", "फाँट"], ["म्याद तामेली\nशाखा", "८", "तामेलदार", "इन्दिरा कुमारी खड्का", "9848137129", "फिल्ड"], ["म्याद तामेली\nशाखा", "9", "तामेलदार", "दामोदर पोखरेल", "9851074780", "फिल्ड"], ["म्याद तामेली\nशाखा", "1०", "तामेलदार(काज)", "चुडामणी भण्डारी", "9860156249", "फिल्ड"], ["म्याद तामेली\nशाखा", "1१", "डिठ्ठा", "बिना धरेल", "9841063460", "फिल्ड"], ["म्याद तामेली\nशाखा", "१२", "तामेलदार", "दिपेश कुमार महतो", "9842127035", "फिल्ड"], ["म्याद तामेली\nशाखा", "1३", "तामेलदार", "लोकेश महरा", "9745344638", "फिल्ड"], ["म्याद तामेली\nशाखा", "1४", "तामेलदार", "भरत वली", "9840768316", "फिल्ड"], ["म्याद तामेली\nशाखा", "1५", "तामेलदार", "जजिन राई", "9806040293", "फिल्ड"], ["म्याद तामेली\nशाखा", "1६", "तामेलदार", "कृष्ण प्रसाद जैसी", "9848291209", "फिल्ड"], ["म्याद तामेली\nशाखा", "1७", "तामेलदार", "गणेशबहादुर खत्री", "९८४९०५६५८२", "फिल्ड"], ["म्याद तामेली\nशाखा", "१८", "तामेलदार", "संजयदयाल चौधरी", "9848108635", "फिल्ड"], ["म्याद तामेली\nशाखा", "19", "तामेलदार", "लक्ष्मी प्रसाई", "9861756541", "फिल्ड"], ["म्याद तामेली\nशाखा", "2०", "तामेलदार", "विनोदकुमार दर्लामी", "9860245164", "फिल्ड"], ["म्याद तामेली\nशाखा", "2१", "तामेलदार", "सुर्यप्रकाश परियार", "9861541885", "फिल्ड"], ["म्याद तामेली\nशाखा", "2२", "तामेलदार", "माधव पौडेल", "9849911760", "फिल्ड"], ["म्याद तामेली\nशाखा", "2३", "तामेलदार(काज)", "अशोक कुमार दाहाल", "9851420001", "फिल्ड"], ["म्याद तामेली\nशाखा", "2४\n४", "तामेलदार", "रमेश त्रिपाठी", "9843464531", "फिल्ड"], ["म्याद तामेली\nशाखा", "2५", "तामेलदार", "रामनरेश महतो कुशवाहा", "9810055350", "फिल्ड"], ["म्याद तामेली\nशाखा", "2६", "तामेलदार", "भिमसेन उदास", "9812873942", "फिल्ड"], ["म्याद तामेली\nशाखा", "2७", "तामेलदार", "गिरीबहादुर कोइराला", "9841378725", "फिल्ड"], ["म्याद तामेली\nशाखा", "२८", "तामेलदार", "खिल प्रसाद गौतम", "९७४१००२७६५", "फिल्ड"], ["म्याद तामेली\nशाखा", "२९", "तामेलदार", "श्यामकुमार चौधरी", "9864952849\n9812534920", "फिल्ड"], ["म्याद तामेली\nशाखा", "3०", "तामेलदार", "रामचन्द्र चौधरी", "9812644622", "फिल्ड"], ["म्याद तामेली\nशाखा", "3१", "तामेलदार", "हर्क बहादुर खड्का वि.क.", "9847460710", "फिल्ड"], ["म्याद तामेली\nशाखा", "3२", "तामेलदार", "मनोज बास्तोला", "9814253991", "फिल्ड"], ["म्याद तामेली\nशाखा", "3३", "तामेलदार", "धर्मराज पाण्डे", "9865573254", "फिल्ड"], ["म्याद तामेली\nशाखा", "3४", "तामेलदार", "लिलाधर रेग्मी", "9844735000", "फिल्ड"], ["म्याद तामेली\nशाखा", "3५", "तामेलदार", "गोर्खबहादुर बुढा", "9848032692", "फिल्ड"], ["म्याद तामेली\nशाखा", "3६", "तामेलदार", "देवेन्द्रराज थापामगर", "9863330365", "फिल्ड"], ["म्याद तामेली\nशाखा", "3७", "तामेलदार", "पूर्ण बहादुर थापा क्षेत्री", "9841583560", "फिल्ड"], ["म्याद तामेली\nशाखा", "३८", "तामेलदार", "अनिल थापा", "9857088869", "फिल्ड"], ["म्याद तामेली\nशाखा", "३९", "तामेलदार(करार)\n(करार)", "सुमितकुमार थारु", "9745298943", "फिल्ड"], ["म्याद तामेली\nशाखा", "40", "तामेलदार", "लालमणी खड्का", "9841029090", "फिल्ड"], ["म्याद तामेली\nशाखा", "41", "का.स.(करार)", "विदुर नेपाल", "९८१८७८३३०९", "फाँट"], ["म्याद तामेली\nशाखा", "42", "", "", "", ""], ["म्याद तामेली\nशाखा", "43", "", "", "", ""], ["म्याद तामेली\nशाखा", "44", "", "", "", ""], ["म्याद तामेली\nशाखा", "45", "", "", "", ""], ["म्याद तामेली\nशाखा", "46", "", "", "", ""], ["म्याद तामेली\nशाखा", "४७", "", "", "", ""], ["म्याद तामेली\nशाखा", "४८", "", "", "", ""], ["म्याद तामेली\nशाखा", "myad.dckathmandu@supremecourt.gov.np", "myad.dckathmandu@supremecourt.gov.np", "myad.dckathmandu@supremecourt.gov.np", "myad.dckathmandu@supremecourt.gov.np", "myad.dckathmandu@supremecourt.gov.np"], ["मेलमिलाप शाखा", "1", "ना.सु.", "उमा महत बस्नेत", "9841805526", ""], ["मेलमिलाप शाखा", "2", "डिठ्ठा", "बिन्दु खनाल", "9863635182", ""], ["मेलमिलाप शाखा", "3", "तामेलदार", "निशा पौडेल", "9840422734", ""], ["मेलमिलाप शाखा", "", "", "", "", ""], ["", "melmilap.dckathmandu@supremecourt.gov.np", "melmilap.dckathmandu@supremecourt.gov.np", "melmilap.dckathmandu@supremecourt.gov.np", "melmilap.dckathmandu@supremecourt.gov.np", "melmilap.dckathmandu@supremecourt.gov.np"], ["दर्ता चलानी\nचौथो भवन", "1", "डिठ्ठा", "सम्झना बराल", "9843028817", "चौथो भवन"], ["दर्ता चलानी\nचौथो भवन", "2", "डिठ्ठा (करार)", "रश्मिला चौलागाई", "9861917548", "चौथो भवन"], ["दर्ता चलानी\nचौथो भवन", "3", "डिठ्ठा(करार)", "भावना घिमिरे लुइटेल", "9841438389", "चौथो भवन"], ["दर्ता चलानी\nचौथो भवन", "4", "डिठ्ठा(करार)", "रञ्जना भट्टराई", "9843242538", "चौथो भवन"], ["दर्ता चलानी\nचौथो भवन", "5", "डिठ्ठा (करार)", "असिम मानन्धर", "9849085980", "चौथो भवन"], ["दर्ता चलानी\nचौथो भवन", "6", "", "", "", "सोधपुछ"], ["दर्ता चलानी\nचौथो भवन", "७", "", "", "", ""], ["", "", "", "", "", ""], ["दर्ता चलानी\nदोस्रो भवन", "", "", "", "", ""], ["दर्ता चलानी\nदोस्रो भवन", "1", "डिठ्ठा (करार)", "अनु चौरसिया", "9840595358", "दोस्रो भवन"], ["दर्ता चलानी\nदोस्रो भवन", "2", "", "", "", ""], ["दर्ता चलानी\nदोस्रो भवन", "mudda.dckathmandu@supremecourt.gov.np", "mudda.dckathmandu@supremecourt.gov.np", "mudda.dckathmandu@supremecourt.gov.np", "mudda.dckathmandu@supremecourt.gov.np", "mudda.dckathmandu@supremecourt.gov.np"], ["सूचना कक्ष", "1", "का.स.", "उदयचन्द्र खत्री", "984184623\n\n4", "चौथो भवन भवन भवन"], ["सूचना कक्ष", "helpdesk.dckathmandu@supremecourt.gov.np", "helpdesk.dckathmandu@supremecourt.gov.np", "helpdesk.dckathmandu@supremecourt.gov.np", "helpdesk.dckathmandu@supremecourt.gov.np", "helpdesk.dckathmandu@supremecourt.gov.np"], ["लेखा शाखा", "१", "लेखा अधिकृत", "हरिकृष्ण देवकोटा", "9841739132", ""], ["लेखा शाखा", "2", "लेखापाल", "रोहित कुमार आचार्य", "9852835555", ""], ["लेखा शाखा", "3", "लेखापाल", "चन्द्र राज गौतम", "९८५१३३४०५४", ""], ["लेखा शाखा", "4", "सहलेखापाल", "लक्ष्मण थापा", "९८६४७३५१८३", ""], ["लेखा शाखा", "5", "का.स. (करार)", "जनकराज सुवेदी", "9841458241", ""], ["अभिलेख\nशाखा", "शाखा अधिकृत", "शाखा अधिकृत", "सूर्य प्रसाद दाहाल", "9852088032", ""], ["अभिलेख\nशाखा", "१\nर\n३", "", "", "", ""], ["अभिलेख\nशाखा", "१\nर\n३", "", "", "", ""], ["अभिलेख\nशाखा", "१\nर\n३", "डिठ्ठा", "हिरालाल सुनार", "९८४८८१२०८८", ""], ["अभिलेख\nशाखा", "१\nर\n३", "ना.सु.", "तिलक प्रसाद अधिकारी", "9849245902", ""], ["अभिलेख\nशाखा", "२", "", "", "", ""], ["अभिलेख\nशाखा", "२", "ना.सु. (काज)", "देवी खड्का", "9842660108", ""], ["अभिलेख\nशाखा", "२", "डिठ्ठा", "लक्ष्मी देवी आचार्य", "९८६४६८९३३३", ""], ["अभिलेख\nशाखा", "४", "ना.सु", "शालिकराम पाण्डे", "9841150261", ""], ["अभिलेख\nशाखा", "४", "ना.सु.", "लक्ष्मी ढकाल", "9848160233", ""], ["अभिलेख\nशाखा", "४", "डिठ्ठा", "पोष प्रसाद खतिवडा", "9841461532", ""], ["अभिलेख\nशाखा", "४", "", "", "", ""], ["अभिलेख\nशाखा", "", "", "", "", ""], ["अभिलेख\nशाखा", "५", "ना.सु.", "अवनिश कुमार सिंह", "9765270624", ""], ["अभिलेख\nशाखा", "५", "", "", "", ""], ["अभिलेख\nशाखा", "५", "डिठ्ठा", "सुनिल पण्डित क्षेत्री", "9843143408", ""], ["अभिलेख\nशाखा", "", "का.स. (ज्यालादारी)", "डोलमाया खत्री", "9844238485", ""], ["अभिलेख\nशाखा", "", "का.स.", "चित्र प्रसाद नेपाल", "9841990828", ""], ["अभिलेख\nशाखा", "", "", "", "", ""], ["अभिलेख\nशाखा", "", "", "", "", ""], ["अभिलेख\nव्यवस्थापन/ Digitalization", "", "", "", "", ""], ["अभिलेख\nव्यवस्थापन/ Digitalization", "", "", "", "", ""], ["सूचना प्रविधि\nशाखा", "1", "सि.ने.स.प.\n(करार)", "सुरेन्द्रमान सिंह", "9841202628", ""], ["सूचना प्रविधि\nशाखा", "2", "ने.स.प.\n(करार)", "किरण नेपाल", "9861155505", ""], ["स्टोर समेत", "१", "ना.सु.", "जीवन ज्योति भण्डारी", "9845978105", ""], ["स्टोर समेत", "2", "का.स.", "गोपालजंग थापा", "९८४३६२६५३८", ""], ["स्टोर समेत", "", "", "", "", ""], ["स्टोर समेत", "store.dckathmandu@supremecourt.gov.np", "store.dckathmandu@supremecourt.gov.np", "store.dckathmandu@supremecourt.gov.np", "store.dckathmandu@supremecourt.gov.np", "store.dckathmandu@supremecourt.gov.np"], ["जिन्सी शाखा", "१", "नायब सुब्बा (काज)", "अम्बर बहादुर पुलामी (रमाना हुन बाँकी)", "9844247791", ""], ["जिन्सी शाखा", "0", "", "", "", ""], ["जिन्सी शाखा", "", "", "", "", ""], ["जिन्सी शाखा", "jinsi.dckathmandu@supremecourt.gov.np", "jinsi.dckathmandu@supremecourt.gov.np", "jinsi.dckathmandu@supremecourt.gov.np", "jinsi.dckathmandu@supremecourt.gov.np", "jinsi.dckathmandu@supremecourt.gov.np"], ["वैतनिक वकिल", "१", "बैतनिक का.व्य.", "दिलमाया योञ्जन\n\nखत्री", "9७४३९०३११९", ""], ["पुस्तकालय", "1", "पुस्तकालय सहायक", "अनुपमा उपाध्याय", "9860314159", ""], ["फैसला\nकार्यान्वयन", "1", "फै.का.अ", "धनबहादुर कार्की", "9851039385", ""], ["फैसला\nकार्यान्वयन", "२", "तहसिलदार", "राजेन्द्र कुरुम्बाङ्ग", "9847600777", ""], ["लगत शाखा", "3.", "ना.सु.", "तेजेन्द्र प्रसाद कँडेल", "9846269592", ""], ["लगत शाखा", "4", "ना सु(काज)", "विद्या भण्डारी", "9846777679", ""], ["लगत शाखा", "5", "ना सु", "निम बहादुर थापा", "९८48062293", ""], ["लगत शाखा", "६", "क.अ.(करार)", "उर्मिला भट्टराई", "9849511875", ""], ["लगत शाखा", "7", "डिठ्ठा", "गोर्ख बहादुर बिष्ट", "9860012493", ""], ["लगत शाखा", "८", "तामेलदार", "नृप बिष्ट", "9843646997", ""], ["लगत शाखा", "9", "तामेलदार", "बालकृष्ण डाँगर", "9866255227", ""], ["लगत शाखा", "10", "का.स.", "सहकुल घिमिरे", "98493355;98", ""], ["लगत शाखा", "lagat.dckathmandu@supremecourt.gov.np", "lagat.dckathmandu@supremecourt.gov.np", "lagat.dckathmandu@supremecourt.gov.np", "lagat.dckathmandu@supremecourt.gov.np", "lagat.dckathmandu@supremecourt.gov.np"], ["तहसिला शाखा 1", "1.", "ना.सु", "शेर बहादुर थापा", "9848278411", ""], ["तहसिला शाखा 1", "2", "ना.सु.", "देविलाल थापा", "9745434158", ""], ["तहसिला शाखा 1", "३.", "ना.सु.", "प्रमोद पौडेल", "9841768319", ""], ["तहसिल शाखा 2", "1.", "ना.सु.", "जीवन राना मगर", "9841763966", ""], ["तहसिल शाखा 2", "2", "ना सु", "बद्रि प्रसाद नेपाल", "", ""], ["तहसिल शाखा 2", "3", "ना.सु.", "राजबहादुर राउत", "9843922575", ""], ["तहसिल शाखा 2", "4", "ना.सु.", "विरान सिंह", "9848857437", "", "", "बिपिन स्वार", "9849659396"], ["तहसिल शाखा 2", "", "", "", "", ""], ["तहसिल शाखा 2", "tahasil.dckathmandu@supremecourt.gov.np", "tahasil.dckathmandu@supremecourt.gov.np", "tahasil.dckathmandu@supremecourt.gov.np", "tahasil.dckathmandu@supremecourt.gov.np", "tahasil.dckathmandu@supremecourt.gov.np"], ["तहसिल शाखा 3", "1.", "ना.सु.", "राजेन्द्रप्रसाद न्यौपाने", "9868309364", ""], ["तहसिल शाखा 3", "२.", "ना.सु.", "आधार शर्मा", "9858030172", ""], ["तहसिल शाखा 3", "", "", "", "", ""], ["तहसिल शाखा 3", "४.", "डिठ्ठा", "बिपिन स्वार", "9849659396", ""], ["तहसिल शाखा 4", "1.", "ना सु", "गोविन्दबहादुर खाती", "9841632381", ""], ["तहसिल शाखा 4", "2.", "ना.सु.", "पुरुषोत्तम गुरागाई", "9841585618", ""], ["तहसिल शाखा 4", "3.", "डिठ्ठा", "रामकाजी पण्डित", "9841860193", ""], ["तहसिल शाखा 4", "4", "का.स.(करार)", "टेकबहादुर अधिकारी", "9849372948", ""], ["मुल्तवी शाखा", "1", "शा.अ.", "सावित्रा काफ्ले", "9851322999", ""], ["मुल्तवी शाखा", "2", "डिठ्ठा", "शंकरसिंह विष्ट", "9848884002", ""], ["मुल्तवी शाखा", "3", "", "", "", ""], ["मुल्तवी शाखा", "4", "", "", "", ""], ["मिसिल व्यवस्थापन", "१", "डिठ्ठा", "पदम बहादुर भण्डारी", "9841881007", "रमाना हुन बाँकी"], ["मिसिल व्यवस्थापन", "2", "डिठ्ठा", "कृष्णहरी बम्जन", "9841245304", ""], ["मिसिल व्यवस्थापन", "3", "", "", "", ""], ["मिसिल व्यवस्थापन", "4", "का.स.", "ज्ञानकुमार पुतुवार", "9841989624", ""], ["चिठ्ठीपत्र", "1", "का.स.(करार)", "सविन दाहाल", "9840094610", ""], ["चिठ्ठीपत्र", "२", "का.स.(करार)", "रामचन्द्र महतो", "9817960865", ""], ["हलुका सवारी चालक", "1", "ह.स.चा. (करार)", "नवराज गौतम", "9841417961", ""], ["हलुका सवारी चालक", "२", "ह.स.चा. (करार)", "धर्मनारायण महर्जन", "9841575305", ""], ["हलुका सवारी चालक", "३", "ह.स.चा. (करार)", "रिक्मप्रसाद नेपाल", "9849982006", ""], ["फैसला लेखन", "", "", "", "", ""], ["फैसला लेखन", "", "", "", "", ""], ["मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446", "मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446", "मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446", "मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446", "मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446", "मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बर –\nका.स.(करार) भवानी दाहाल – 9863184072\n\nमुल भवन चौथोँ तल्लाका इजलासहरु र चेम्बरहरु -\nका.स.(करार) गीता थापा –9869192435 र का.स.(करार) पार्वती राना मगर -9849287035\nतेश्रो क भवनका पहिलो तलामा रहेका इजलास र चेम्बर -\nका.स.(करार)- मिना ज्ञवाली -9848162047\n\nतेश्रो ख भवनका पहिलो तलामा रहेका इजलास र फैसला लेखन कक्ष -\nका.स.(करार) नन्दाकुमारी श्रेष्ठ - 9841436695\nतेश्रो ख भवनका इजलास,चेम्बर तथा फैसला लेखन कक्ष\nका.स.(करार) ताराकुमारी चौलागाई-9841915346\nदोश्रो भवन भुई तलाको कोठा नं. 26 को इजलास एवं कमन चेम्बर र फैसला लेखन कक्ष समेत - का.स.(करार) शुभद्रा काफ्ले -9849618446"], ["(दोस्रो भवन कमन चेम्बर)", "(दोस्रो भवन कमन चेम्बर)", "(दोस्रो भवन कमन चेम्बर)", "(दोस्रो भवन कमन चेम्बर)", "(दोस्रो भवन कमन चेम्बर)", "(दोस्रो भवन कमन चेम्बर)"], ["", "", "", "", "", ""], ["", "", "", "", "", ""], ["इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)", "इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)", "इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)", "इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)", "इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)", "इ.अ. सुस्मा गिरी-9849575049(विदामा विदेश)"], ["ना.सु.महेश राज जोशी-९८४८८५७५०५", "ना.सु.महेश राज जोशी-९८४८८५७५०५", "ना.सु.महेश राज जोशी-९८४८८५७५०५", "ना.सु.महेश राज जोशी-९८४८८५७५०५", "ना.सु.महेश राज जोशी-९८४८८५७५०५", "ना.सु.महेश राज जोशी-९८४८८५७५०५"], ["", "", "", "", "", ""], ["इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)", "इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)", "इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)", "इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)", "इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)", "इ.अ. विना रेग्मी – 9843642547 (प्रसुती विदामा)\nइ.अ. अस्मिता सुवेदी (काज) -9849999267 (प्रसुती विदामा)\nडिठ्ठा मिना थापा - 9843855910 (प्रसुती विदामा)\nडिठ्ठा चित्रा ढुंगाना – 9868864479 (प्रसुती विदामा)\nइ.अ. प्रतिभा खनाल – 9847379226(प्रसुती विदामा)\nडिठ्ठा शान्ति खनाल – 9864941002(प्रसुती विदामा)\nना.सु. मुना थापा - 9849490568(प्रसुती विदामा)\nतामेलदार गंगा शर्मा-9847622623(प्रसुती विदामा)"], ["नयाँ नियुक्ति तथा सरुवा भई आउनुभएको", "नयाँ नियुक्ति तथा सरुवा भई आउनुभएको", "नयाँ नियुक्ति तथा सरुवा भई आउनुभएको", "नयाँ नियुक्ति तथा सरुवा भई आउनुभएको", "नयाँ नियुक्ति तथा सरुवा भई आउनुभएको", "नयाँ नियुक्ति तथा सरुवा भई आउनुभएको"], ["", "", "", "", "", ""], ["सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-", "सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-", "सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-", "सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-", "सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-", "सेवाकालीन तालिममा हुनुभएका कर्मचारी\nना.सु.अम्बर बहादुर पुलामी मगर\nना.सु.पुरुषोत्तम गुरागाई\nडिठ्ठा विनिता धिताल - 9843573343\nतामेलदार थानेश्वर ओली-"]]}];
+const DOC_PARAS=["काठमाडौँ जिल्ला अदालत","कर्मचारी विवरण  मिति २०८3।01।17"];
+const TABLES=[{"title":"फाँट / इजलास विवरण","rows":[["फाँट","मा.न्या.ज्यू","कर्मचारीको नाम, थर, पद, मोबाइल नम्बर","कैफियत"],["1 सरल","जि.न्या.\nश्री चुरामन खड्का","इ.अ. भरत कुमार घिमिरे - 9841031525\nशा.अ. सोफिया कुटु - 9860905914\nना.सु. सन्दिप के.सी. – 9869939393\nना.सु.टेक बहादुर भण्डारी-९८४७०६४७७६\nक.अ. विवेक कुमार सिंह - 9863881298\nडिठ्ठा रोशन सोनार (काज) - 9818717081\n(का.स. – फाँट-1, 5 र 21 हेर्ने गरी)\nEmail id: mudda1.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["२ सरल","जि.न्या.\nडा. श्री दिवाकर\nभट्ट","शा.अ. चन्दा बेल्वासे - 9851138128\nइ.अ. अस्मिता डाँगी – 9843310798\nना.सु. शेर बहादुर भुल (फाँटवाला) -9863464700 (208२.11.05)\nक.अ. राजन शर्मा - ९८४३०२७०८१\nडिठ्ठा बाबुराम आचार्य – 9849104160\nडिठ्ठा प्रवेश अर्याल-9867205681\nडिठ्ठा देवराज उपाध्याय – 9860205608 (रमाना हुन बाँकी)\nका.स.(करार) विष्णुमाया तामाङ्ग – 9860214475 (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda2.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["3 सरल","जि.न्या.\nश्री उमानाथ गौतम","शा.अ. दिपा पौडेल – 986095585\nशा.अ. सुरुची हमाल – 9869617406\nना.सु. आशुतोष दनुवार- ९८६३१९९०५३\nक.अ. मन्दिरा महर्जन - 9841760728\nडिठ्ठा प्रकाश दाहाल - 9843772694\nडिठ्ठा विजय खवास - 9861963630\nका.स.(करार) सरला भण्डारी - 9840275602 (फाँट-1, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda3.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["4 पारिवारिक","जि.न्या.\nश्री ईश्वर पराजुली","इ.अ. श्रीराम भण्डारी - 9849939980\nशा.अ. मेघनाथ उप्रेती – 9851248301\nना.सु. नारायण मुराउ - 9847536576\nना.सु. बिष्णु प्रसाद पन्थी – 9847163768\nना.सु.गणेश आचार्य- ९८५८३२००८७\nक.अ.(करार) टेकु खत्री - 9841110586\nडिठ्ठा (करार) प्रतिभा भुषाल - 9849557809\nका.स.(करार) रिता चौधरी - 9860256113\nEmail id: mudda4.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["5 पारिवारिक","जि.न्या.\nश्री पीताम्बर शर्मा","शा.अ. भेषकुमारी अधिकारी (पौडेल) – 9851182813\nशा.अ. कविता प्रजापति (९८६०८५०८३१)\nक.अ. बिनोद थापा – ९८४६१०२५०६\nडिठ्ठा मुक्तिनाथ खनाल - 9865361008\nडिठ्ठा (करार) कमला पोख्रेल - 9846362795\nका.स.(करार) मनिका सिटौला – 9841884716 - (फाँट-1, 5 र 21 समेत हेर्ने गरी)\nEmail id: mudda5.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["6 अभियान","जि.न्या.\nश्री हरिप्रसाद कोइराला","शा.अ.(काज) पद्मादेवी शर्मा - 9845343401\nना.सु. गणेश शाही – 9864749083 (2082।11।05)\nना.सु.(काज) पुष्पा थापा - 9844042966\nडिठ्ठा अनिता विष्ट - 9847393922\nडिठ्ठा (करार) धनकुमारी बुढाथोकी – 9749353956\nका.स. (फाँट-३, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda6.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["7 विशेष","जि.न्या.\nश्री ईश्वरी भण्डारी","शा.अ. राधाकृष्ण रिजाल - 9851217871\nइ.अ. बबिता पौडेल - 9848290883\nना.सु. गणेश भट्टराई (फाँटवाला) - 9860352883 (2081.08.05)\nना.सु.ज्योति रेग्मी-9841674011\nडिठ्ठा प्रेमप्रकाश खडका – 9866037540\nडिठ्ठा ओमलाल यादव-9815287142\nका.स.(करार) संगिता श्रेष्ठ - 9841691872 (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda7.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["8 विशेष","जि.न्या.\nश्री तेज बहादुर खड्का","शा.अ. मिना अधिकारी - 9841170365\nशा.अ. प्रभा फ्युवा - 9860792544\nना.सु.राजन कुमार खड्का (फाँटवाला) - 9842899172 (2082.04.07)\nना.सु. झविन्द्र गैरै - (9843150473)\nक.अ.(करार) आर्जु राणा – 9851344645\nतामेलदार भवनाथ खतिवडा- 9841414125\nका.स. (फाँट-2, 7 र 8 समेत हेर्ने गरी)\nEmail id: mudda8.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["9 विशेष","जि.न्या.\nश्री आत्मदेव जोशी","शा.अ. कुमारी भजन सोडारी - 9849181019\nशा.अ. सम्झना पौडेल - 9849098673\nना.सु. झविन्द्र भट्टराई - 9869448237\nक.अ.(करार) मिसु राणा -9849425184\nतामेलदार लक्ष्मी श्रेष्ठ- 9867365816\nतामेलदार कृष्ण नन्दन गुप्ता - 9845474477\nका.स. विष्णु बहादुर तामाङ -9845247626 (फाँट-३, 6 र 9 समेत हेर्ने गरी)\nEmail id: mudda9.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["10 विशेष","जि.न्या.\nश्री सुदर्शन लामिछाने","शा.अ. गजेन्द्र सिँह महर - 9849001339\nई.अ. संजिता तामाङ -9861919529\nना.सु. श्री गमानसिंह वि.क. - 9763645228\n(208२.08.2१)\nक.अ. सन्तोष तामाङ -9840054826\nडिठ्ठा किशोर पुरी - 9843921301\nडिठ्ठा लता न्यौपाने – 9847387103\nका.स. (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id:mudda10.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["11 विशेष","जि.न्या.\nश्री खिमानन्द भुषाल","शा.अ शिव खतिवडा (काज) - 9841067751\nइ.अ. अनन्या जोशी (काज) - 9866509470\nना.सु. नवजीवन नेपाल (फाँटवाला) 9860300073 (2082.03.03)\nक.अ.(करार) सुशिला पन्थी - 9849229215\nडिठ्ठा विनय ढकाल - 9840796302\nडिठ्ठा प्रकाश भण्डारी - 9849526488\nका.स.(करार) भगवती थापा – 9865365622 (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id:mudda11.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["12 विशेष","जि.न्या.\nश्री चन्द्रकान्त पौडेल","शा.अ.\nइ.अ. सोफिया थापा -9861001905\nना.सु. अग्नीराज जोशी - 9848415224\nना.सु. मनिषा अधिकारी – 9860655030\nक.अ. रोशन लामिछाने - 9860479166\nडिठ्ठा समिक्षा के.सी. कार्की - 9803110483\nका.स.(काज) विश्वनाथ सिंखडा – 9841159489 - (फाँट-10, 11 र 12 समेत हेर्ने गरी)\nEmail id: mudda12.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["13 विशेष","जि.न्या.\nश्री दण्डपाणि लामिछाने","इ.अ. प्रकाश ढकाल-9840066289\nइ.अ. सुस्मिता सापकोटा-9849907826\nना.सु. देउमान मुखिया (फाँटवाला)-9849375740\n(मिति 2082।12।30 देखि)\nडिठ्ठा महेश सागर खनाल - 9861684005\nडिठ्ठा युवराज अधिकारी - 9741838001\nडिठ्ठा मेघनाथ गौतम – 9844790270\nका.स.(करार) रमेश तामाङ्ग – 9841816516 - (फाँट-1३, 1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda13.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["14 सामान्य","जि.न्या.\nश्री माधवप्रसाद सुवेदी","शा.अ. श्रीकृष्ण गौतम - 9847605237\nशा.अ. सुस्मिता अंगाई - 9849812415\nना.सु. खगेन्द्र प्रसाद आचार्य (फाँटवाला) - 9868150252\nक.अ. प्रकाश वि.क. - 9848440675\nडिठ्ठा रामकृष्ण दनुवार-9803577456\nडिठ्ठा (करार) प्रज्ञा न्यौपाने – 9843804818\nका.स. (फाँट-1३,1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda14.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["15 सामान्य","जि.न्या.\nश्री मणिराम न्यौपाने","शा.अ. निशा न्यौपाने - 9851068588\nई.अ. चक्रबहादुर रसाइली सुनुवार - 9860886645\nना.सु. कृष्ण ढकाल (फाँटवाला) - 9848087625 (2081.12.07)\nक.अ.(करार) बिमल बुढाथोकी – 9861281195\nडिठ्ठा शशि भुषण यादव-9819612540\nडिठ्ठा उमेश सापकोटा - 9860236081\nEmail id: mudda15.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["16 सामान्य","जि.न्या.\nश्री बलराम लम्साल","इ.अ. दिपकप्रसाद अधिकारी (काज) - 9841233439\nई.अ. बन्दना मिश्र - 9849799940\nना.सु. नबल किशोर साह (फाँटवाला) 9841115877 (2081.09.11)\nना.सु. रमा जोशी - 9860914956\nतामेलदार सिर्जना श्रेष्ठ- 9846157740\nतामेलदार परशुराम प्रसाद पण्डित – 9840091645\nका.स.(करार) मैयादेवी थारु- 9823501227 - (फाँट-1३, 1४,15 र 1६ समेत हेर्ने गरी)\nEmail id: mudda16.dckathmandu@supremecourt.gov.np","चौथो भवनको पहिलो तला"],["17 सामान्य","जि.न्या.\nश्री बालकृष्ण वाग्ले","शा.अ. विश्वराज कुँइकेल - 9841375579\nइ.अ. दुर्गा लक्ष्मी चौधरी - 9847088008\nना.सु. पवित्र लिम्बु - 9840633299\nडिठ्ठा नरेश के.सी. - 9851238282\nडिठ्ठा भरतप्रसाद शर्मा -9858056859\nडिठ्ठा(करार) भक्तराज घिमिरे- 9808829458\nका.स.(करार) आदित्य चौधरी- 9700173074 (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda17.dckathmandu@supremecourt.gov.np","चौथो भवनको दोस्रो तला"],["18 सामान्य","जि.न्या.\nश्री जगतबहादुर पौडेल","इ.अ. साधना देउवा- 9868592834\nइ.अ. सानुमाया विश्वकर्मा- 9845295599\nना.सु. उर्मिला शर्मा (फाँटवाला)- 9845106659-(2082.04.)\nडिठ्ठा दिलकुमारी छन्त्याल – 9823220083\nडिठ्ठा लक्ष्मण कंडेल-9840790400\nडिठ्ठा दीपा खुलाल (काज) 9863489841\nका.स.(करार) कमला चौलागाईँ – 9860232149 (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda18.dckathmandu@supremecourt.gov.np","चौथो भवनको दोस्रो तला"],["19 सामान्य","जि.न्या.\nश्री तिलकबहादुर कार्की","इ.अ. रबिनकुमार रजक - 9849496449\nशा.अ. शारदादेवी सिग्देल - 9841229817\nना.सु. प्रशान्त काफ्ले (काज) 9841722166 (फाँटवाला) (2081.05.19)\nना.सु. रामेश्वर सापकोटा - ९८६९९८४९०९\nडिठ्ठा पदम गुरुङ्ग - 9841761593\nडिठ्ठा चन्द्रकला अर्याल- 9867028457\nका.स. (फाँट-1७, 18 र 1९ समेत हेर्ने गरी)\nEmail id: mudda19.dckathmandu@supremecourt.gov.np","चौथो भवनको दोस्रो तला"],["20 सामान्य","जि.न्या.\nश्री रामचन्द्र खड्का","शा.अ. रिनजिन अंदु लामा- 9851157595\nशा.अ. सुस्मिता अर्याल – 9863027524\nना.सु. भावना चपाईँ – 9864735443\nडिठ्ठा ज्ञान बहादुर थापा - 9847105473\nडिठ्ठा आब्या कुमारी यादव- 9847395984\nका.स.(करार) फुलमाया श्रेष्ठ-9818836671 (कोठा नं.15 को इजलास समेत हेर्ने गरी)\nEmail id: mudda20.dckathmandu@supremecourt.gov.np","चौथो भवनको दोस्रो तला"],["21\nसामान्य","जि.न्या.\nश्री ध्रुवराज कार्की","शा.अ. रमेश खतिवडा – 9851228445\nशा.अ. नारायणी खड्का (काज)- 9843302195\nना.सु. पुष्प राज खनाल - 9841518044\nना.सु. दिनेश प्रसाद देवकोटा - 9848401309\nक.अ.(करार) दिपेन्द्र श्रेष्ठ-9848422277\nडिठ्ठा भुपेन्द्र अछामी- ९८४९७९२२९२\nका.स. केशव कुमार अधिकारी -9841654591 - (फाँट-1, 5 र 21 समेत हेर्ने गरी)\nEmail id: mudda21.dckathmandu@supremecourt.gov.np","चौथो भवनको भुई तला"],["22 सामान्य","जि.न्या.\nश्री श्याम बिहारी मौर्य","शा.अ. प्रमोद कुमार पोखरेल 9843457424\nशा.अ.\nना.सु. पुजा शर्मा – 9863034123\nना.सु. कमलराज शर्मा - 9863487100\nडिठ्ठा (करार) उर्मिला न्यौपाने - 9845818980\nक.अ. (करार) सरिता पोखरेल - 9806782000\nका.स.(करार) माया घर्ती- 9864001999 - (कोठा नं.1६ को इजलास समेत हेर्ने गरी)\nEmail id: mudda22.dckathmandu@supremecourt.gov.np","चौथो भवनको दोस्रो तला"],["23 सामान्य","जि.न्या.\nश्री ठाकुरप्रसाद खरेल","शा.अ. पुष्पा पराजुली 9841830455\nशा.अ. रामशंकर उपाध्याय- 9848302066\nना.सु. शान्ता खतिवडा(फाँटवाला) – 9849146004 (2082.12.08)\nडिठ्ठा (काज) डिल्लीराम आचार्य - 9807943796\nडिठ्ठा पार्वती थापा - 9840131318\nडिठ्ठा श्यामसुन्दर महतो - 9817284272\nका.स.(करार) कुमारी मगरनी – 9844363023 - (कोठा नं.26 को इजलास समेत हेर्ने गरी)\nEmail id: mudda23.dckathmandu@supremecourt.gov.np","दोस्रो भवनको भुई तला"],["24 सामान्य","जि.न्या.\nश्री विष्णुप्रसाद अवस्थी","शा.अ. विनय फुयाल - 9841391373\nशा.अ. दीपक बस्याल - 9841391373\nना.सु. राजन कुमार राई (फाँटवाला) - 9842935179 (2081.09)\nक.अ.(करार) अद्वितीय राज आचार्य – 9845050993\nतामेलदार मिना भुजेल – 9768751028\nडिठ्ठा(करार) मनिता श्रेष्ठ- 9745811191\nका.स.(करार) सुनिता कुमाल -9849485514-(कोठा नं.25 को इजलास समेत हेर्ने गरी)\nEmail id: mudda24.dckathmandu@supremecourt.gov.np","दोस्रो भवनको भुई तला"],["25 सरल","जि.न्या.\nश्री आनन्दप्रसाद श्रेष्ठ","इ.अ. तारानाथ रेग्मी- 9841081552\nशा.अ. जनार्दन घिमिरे 9849599855\nना.सु. सुनिता कुमारी साह 9862914181\nडिठ्ठा ललित कार्की – 9862834469\nतामेलदार सरीता पहरी-9843092923\nका.स.(करार) भगवती तिमल्सिना - 9841547902(कोठा नं.24 को इजलास समेत हेर्ने गरी)\nEmail id: mudda25.dckathmandu@supremecourt.gov.np","दोस्रो भवनको भुई तला"],["26 सरल","जि.न्या.\nश्री टेकबहादुर कार्की","इ.अ. राधा भुषाल (काज)- 9849072503\nशा.अ.\nना.सु. सरोज कोइराला (फाँटवाला)-9842029954 - 2082.4\nक.अ.(करार) शर्मिला नेपाल -9849152802\nडिठ्ठा संझा कुमारी यादव - 9865283621\nडिठ्ठा हिम्मत बोहरा- 9865565439\nका.स.(करार) बिन्दुकुमारी थारू -9869625932 - (कोठा नं.22 को इजलास समेत हेर्ने गरी)\nEmail id: mudda26.dckathmandu@supremecourt.gov.np","दोस्रो भवनको भुई तला"],["27 सरल","जि.न्या.\nश्री नवराज दुलाल","शा.अ. अनुजा शर्मा- 9849153675\nना.सु. देवकी विष्ट (फाँटवाला)-9840553177\nक.अ. दिपक खतिवडा-9841836287\nक.अ. सुरोज श्रेष्ठ - 9813327458\nडिठ्ठा रबिना जुग्जाली - 9762786537\nका.स.(करार) सुष्मा भण्डारी - 9809623844 - (कोठा नं.19 को इजलास समेत हेर्ने गरी)\nEmail id: mudda27.dckathmandu@supremecourt.gov.np","दोस्रो भवनको दोस्रो तला"],["28 सरल","जि.न्या.\nश्री हर्कबहादुर क्षेत्री","इ.अ. तेजबहादुर राई - 9840030162\nशा.अ. गीता तिमल्सिना - 9847029312\nना.सु. नारायण प्रसाद सेढाई (फाँटवाला)-9846066637\nना.सु. शुसिल मगर – 9843605095\nक.अ.(करार) रजनी सुवेदी - 9867647781\nतामेलदार थानेश्वर वली -9844811337 ( रमाना हुन बाँकी)\nडिठ्ठा रौशन कुमार कुशवाहा – 9804217964\nका.स. भोजराज खत्री-9863800224\n(कोठा नं.20 को इजलास समेत हेर्ने गरी)\nEmail id: mudda28.dckathmandu@supremecourt.gov.np","दोस्रो भवनको दोस्रो तला"],["29 सरल","जि.न्या.\nश्री तारादेवी महर्जन","इ.अ. आदर्श कुमार सहनी (काज) - 9863451890\nशा.अ. अर्पणा कुवँर - 9860888750\nना.सु. गणेश के.सी. - 9843779883\nना.सु. सन्त बहादुर बस्नेत - 9841815989\nडिठ्ठा मनिष कुमार यादव-9840248946\nका.स.(करार) शुसिला श्रेष्ठ-9846702943 (कोठा नं.21 को इजलास समेत हेर्ने गरी)\nEmail id: mudda29.dckathmandu@supremecourt.gov.np","दोस्रो भवनको दोस्रो तला"],["30 सरल","जि.न्या.\nश्री रामचन्द्र शर्मा","इ.अ.दीपा तिमसिना: 9841399842\nशा.अ. मुस्ताक अहमद खान: ९८४३६३०२७७\nना.सु. पार्वता कुमारी सापकोटा(फाँटवाला) - 9841633333 (2082।04।07)\nना.सु. दिक्षा श्रेष्ठ – 9847820011\nडिठ्ठा रमेश कुमार पुरी - 9808749538\nडिठ्ठा महेश खड्का - 9860540075\nका.स.(करार) तारा बहादुर तामाङ – 9849426146 (कोठा नं.17 को इजलास समेत हेर्ने गरी)\nEmail id: mudda30.dckathmandu@supremecourt.gov.np","दोस्रो भवनको दोस्रो तला"],["31 सरल","जि.न्या.\nश्री कृतबहादुर बोहरा","शा.अ. दुर्गा कुमारी कार्की - 9856036604\nइ.अ.\nना.सु निरन्जन उप्रेती (फाँटवाला) 9844128195 (2081.08.12)\nना.सु.विदुर पोखरेल-9841244200\nना.सु. राजु घिमिरे-9841461763\nडिठ्ठा प्रेमराज पाण्डे -9862076932\nका.स.(करार) वेदकुमारी श्रेष्ठ -9849260170 (कोठा नं.1८ को इजलास समेत हेर्ने गरी)","दोस्रो भवनको दोस्रो तला"],["32","जि.न्या.\nश्री रेशराज शर्मा","शा.अ. प्रविन राई- 9851218100\nशा.अ.\nक.अ. (करार) रेखा लम्साल -9841587592\nका.स.",""],["33","जि.न्या.\nश्री कोशलेश्वर ज्ञवाली","इ.अ. बिमला कोइराला 9840814471\nशा.अ.\nक.अ.(करार) गिता भट्टराई रेग्मी - 9841363173\nका.स.",""],["34","जि.न्या.\nश्री मोना सिंह","शा.अ. रुपा कायष्ठ -9843878367\nशा.अ.\nडिठ्ठा- अमनदास कथवनिया-9807857948\nका.स.",""],["35","जि.न्या.\nश्री बिमला रेग्मी","शा.अ. शा.अ. बिकाशविक्रम सिंह - 9851308977\nशा.अ.\nना.सु. ओम प्रकाश न्यौपाने - 9860478999\nका.स.",""],["3६","जि.न्या.\nश्री महेन्द्रबहादुर कार्की","इ.अ. बन्दना धिमाल (काज)- 9862191126\nशा.अ.\nना.सु. आकाश हमाल 9847662172\nका.स.",""],["37","जि.न्या.\nश्री नारायण सापकोटा","शा.अ. शा.अ. उर्वशी घिमिरे - 9841646015\nशा.अ.\nना.सु. शेर बहादुर वि.क. -9768389288\nका.स.",""],["38","जि.न्या.\nश्री प्रतिमा कुमारी पोखरेल भट्टराई","शा.अ. बसन्त प्रसाद न्यौपाने (९८४७२६०१६०)\nना.सु. टिका प्रसाद भट्टराई - 9842598261\nक.अ.\nका.स.",""],["39","जि.न्या.\nश्री शिवप्रसाद पराजुली","शा.अ. विमला शाह-9849160201\nशा.अ.\nडिठ्ठा भुवन पन्थी- 9843521505\nका.स.",""],["40","जि.न्या.\nश्री नारदप्रसाद भट्टराई","शा.अ. राजेन्द्र जोशी - 9858422422\nशा.अ.\nक.अ. मान सिंह बडाल- 9866301541\nका.स.",""],["41","जि.न्या.\nश्री शिशिरकुमार यादव","शा.अ.\nशा.अ.\nक.अ.\nका.स.",""],["42","जि.न्या.\nश्री शिव प्रसाद आचार्य","शा.अ.\nशा.अ.\nक.अ.\nका.स.",""],["43","जि.न्या.\nश्री गोपाल बहादुर भट्टराई","शा.अ.\nशा.अ.\nक.अ.\nका.स.",""]]},{"title":"शाखा / कर्मचारी विवरण","rows":[["शाखा","सि.नं.","पद","नाम","मोवाइल नं.","कैफियत"],["प्रशासन","1","स्रेस्तेदार\n(उपसचिव)","घनेन्द्र अधिकारी","9841276208",""],["प्रशासन","2","शा.अ.","दिपक कुमार श्रेष्ठ","9841921630","सूचना अधिकारी"],["प्रशासन","३","डिठ्ठा","प्रतिभा रिजाल","9840677521",""],["प्रशासन","४","डिठ्ठा","सन्तोष भण्डारी","9860230822",""],["प्रशासन","५","का.स.(करार)","चिन्तादेवी ठाकुर","9865068669",""],["प्रशासन","6","का.स.(करार)","अनिस नेपाल","9861967392","श्रेस्तेदार कक्ष"],["प्रशासन","7","चौकिदार","दशरथ थारु","9865655582",""],["प्रशासन","admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com","admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com","admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com","admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com","admin.dckathmandu@supremecourt.gov.np\ninfo.dckathmandu@supremecourt.gov.np info.dcktm@gmail.com"],["दोश्रो भवन सुपरीवेक्षक","१","शा.अ.","धर्मराज रिजाल","9841033355",""],["","","","","",""],["योजना, अनुगमन तथा निरीक्षण","1","शा.अ.","हेमन्त भट्टराई","9858030989",""],["योजना, अनुगमन तथा निरीक्षण","","","","",""],["योजना, अनुगमन तथा निरीक्षण","","","","",""],["फिराद/अभियोग\nशाखा","1.","शाखा अधिकृत","तिर्थराज शर्मा","9841676027",""],["फिराद/अभियोग\nशाखा","२.","","","",""],["फिराद/अभियोग\nशाखा","3","ना.सु.","सुनिता कुमारी मगर","9844063476",""],["फिराद/अभियोग\nशाखा",".","","","",""],["फिराद/अभियोग\nशाखा","4","डिठ्ठा","नारद दाहाल","9841074273",""],["फिराद/अभियोग\nशाखा","5","तामेलदार","चक्र बहादुर के.सी.","९८४७६९२४१७","गोला समेत"],["फिराद/अभियोग\nशाखा","6","डिठ्ठा","दिनेश अर्याल","9840112667",""],["फिराद/अभियोग\nशाखा","7","डिठ्ठा","लक्ष्मी भण्डारी","9865914066",""],["फिराद/अभियोग\nशाखा","8.","डिठ्ठा (करार)","रुम कला रेग्मी","9846504025","ई-मेल समेत"],["फिराद/अभियोग\nशाखा","9.","का.स.(करार)","उमेश अधिकारी","9849562341",""],["फिराद/अभियोग\nशाखा","10.","का.स.","चनवीर पुतुवार","9866034823",""],["फिराद/अभियोग\nशाखा",".","","","",""],["फिराद/अभियोग\nशाखा","","","","",""],["फिराद/अभियोग\nशाखा","abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np","abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np","abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np","abhiyog.dckathmandu@supremecourt.gov.np\nfirad.dckathmandu@supremecourt.gov.np",""],["पेशी व्यवस्थापन शाखा","पेशी व्यवस्थापन शाखा","ना.सु.","कृष्णप्रसाद पोखरेल\n(रमाना हुन बाँकी)","9842482025","फिराद समेत"],["","","","","",""],["विशेष प्रकृतिका\nनिवेदन शाखा","१.","","","","सुपरिवेक्षक"],["विशेष प्रकृतिका\nनिवेदन शाखा","२.","डिठ्ठा","संजितप्रसाद कडरिया","9817222500","दर्ता विवाह"],["विशेष प्रकृतिका\nनिवेदन शाखा","3.","तामेलदार(करार)","सरोज भण्डारी","9846038764","अ.वा."],["विशेष प्रकृतिका\nनिवेदन शाखा","","","","",""],["विशेष प्रकृतिका\nनिवेदन शाखा","awa.dckathmandu@supremecourt.gov.np","awa.dckathmandu@supremecourt.gov.np","awa.dckathmandu@supremecourt.gov.np","awa.dckathmandu@supremecourt.gov.np",""],["नाप नक्शा","1","सर्भेक्षक","मिन प्रसाद मिश्र","9843499266",""],["नाप नक्शा","2","सर्भेक्षक","मिलन श्रेष्ठ","9840122922",""],["नाप नक्शा","3","सर्भेक्षक(काज)","हेमन्त भट्ट","9868896893",""],["नाप नक्शा","4","सर्भेक्षक(काज)","उमा खत्री","9864686833",""],["नाप नक्शा","५","सर्भेक्षक(काज)","सिर्जना कुमारी थारु","9868107666",""],["","","","","",""],["म्याद तामेली\nशाखा","1","शाखा अधिकृत","सुनिल कुमार चौहान","9843934792\n9851402276","सुपरिवेक्षक"],["म्याद तामेली\nशाखा","२","ना.सु.","उषा खतिवडा","9842842012","फाँटवाला"],["म्याद तामेली\nशाखा","3","ना.सु.","रेनु कार्की","9843721288","फाँट"],["म्याद तामेली\nशाखा","4","तामेलदार","हेमकुमार बस्नेत","९८१३७१९३२७","फाँट"],["म्याद तामेली\nशाखा","5","डिठ्ठा","बिमला ढकाल","9842664938","फाँट"],["म्याद तामेली\nशाखा","6","तामेलदार","संजिपकुमार पटेल","9843597013","फाँट"],["म्याद तामेली\nशाखा","7","तामेलदार","अस्मिता कुमारी धामी","9848995163","फाँट"],["म्याद तामेली\nशाखा","८","तामेलदार","इन्दिरा कुमारी खड्का","9848137129","फिल्ड"],["म्याद तामेली\nशाखा","9","तामेलदार","दामोदर पोखरेल","9851074780","फिल्ड"],["म्याद तामेली\nशाखा","1०","तामेलदार(काज)","चुडामणी भण्डारी","9860156249","फिल्ड"],["म्याद तामेली\nशाखा","1१","डिठ्ठा","बिना धरेल","9841063460","फिल्ड"],["म्याद तामेली\nशाखा","१२","तामेलदार","दिपेश कुमार महतो","9842127035","फिल्ड"],["म्याद तामेली\nशाखा","1३","तामेलदार","लोकेश महरा","9745344638","फिल्ड"],["म्याद तामेली\nशाखा","1४","तामेलदार","भरत वली","9840768316","फिल्ड"],["म्याद तामेली\nशाखा","1५","तामेलदार","जजिन राई","9806040293","फिल्ड"],["म्याद तामेली\nशाखा","1६","तामेलदार","कृष्ण प्रसाद जैसी","9848291209","फिल्ड"],["म्याद तामेली\nशाखा","1७","तामेलदार","गणेशबहादुर खत्री","९८४९०५६५८२","फिल्ड"],["म्याद तामेली\nशाखा","१८","तामेलदार","संजयदयाल चौधरी","9848108635","फिल्ड"],["म्याद तामेली\nशाखा","19","तामेलदार","लक्ष्मी प्रसाई","9861756541","फिल्ड"],["म्याद तामेली\nशाखा","2०","तामेलदार","विनोदकुमार दर्लामी","9860245164","फिल्ड"],["म्याद तामेली\nशाखा","2१","तामेलदार","सुर्यप्रकाश परियार","9861541885","फिल्ड"],["म्याद तामेली\nशाखा","2२","तामेलदार","माधव पौडेल","9849911760","फिल्ड"],["म्याद तामेली\nशाखा","2३","तामेलदार(काज)","अशोक कुमार दाहाल","9851420001","फिल्ड"],["म्याद तामेली\nशाखा","2४\n४","तामेलदार","रमेश त्रिपाठी","9843464531","फिल्ड"],["म्याद तामेली\nशाखा","2५","तामेलदार","रामनरेश महतो कुशवाहा","9810055350","फिल्ड"],["म्याद तामेली\nशाखा","2६","तामेलदार","भिमसेन उदास","9812873942","फिल्ड"],["म्याद तामेली\nशाखा","2७","तामेलदार","गिरीबहादुर कोइराला","9841378725","फिल्ड"],["म्याद तामेली\nशाखा","२८","तामेलदार","खिल प्रसाद गौतम","९७४१००२७६५","फिल्ड"],["म्याद तामेली\nशाखा","२९","तामेलदार","श्यामकुमार चौधरी","9864952849\n9812534920","फिल्ड"],["म्याद तामेली\nशाखा","3०","तामेलदार","रामचन्द्र चौधरी","9812644622","फिल्ड"],["म्याद तामेली\nशाखा","3१","तामेलदार","हर्क बहादुर खड्का वि.क.","9847460710","फिल्ड"],["म्याद तामेली\nशाखा","3२","तामेलदार","मनोज बास्तोला","9814253991","फिल्ड"],["म्याद तामेली\nशाखा","3३","तामेलदार","धर्मराज पाण्डे","9865573254","फिल्ड"],["म्याद तामेली\nशाखा","3४","तामेलदार","लिलाधर रेग्मी","9844735000","फिल्ड"],["म्याद तामेली\nशाखा","3५","तामेलदार","गोर्खबहादुर बुढा","9848032692","फिल्ड"],["म्याद तामेली\nशाखा","3६","तामेलदार","देवेन्द्रराज थापामगर","9863330365","फिल्ड"],["म्याद तामेली\nशाखा","3७","तामेलदार","पूर्ण बहादुर थापा क्षेत्री","9841583560","फिल्ड"],["म्याद तामेली\nशाखा","३८","तामेलदार","अनिल थापा","9857088869","फिल्ड"],["म्याद तामेली\nशाखा","३९","तामेलदार(करार)\n(करार)","सुमितकुमार थारु","9745298943","फिल्ड"],["म्याद तामेली\nशाखा","40","तामेलदार","लालमणी खड्का","9841029090","फिल्ड"],["म्याद तामेली\nशाखा","41","का.स.(करार)","विदुर नेपाल","९८१८७८३३०९","फाँट"],["म्याद तामेली\nशाखा","42","","","",""],["म्याद तामेली\nशाखा","43","","","",""],["म्याद तामेली\nशाखा","44","","","",""],["म्याद तामेली\nशाखा","45","","","",""],["म्याद तामेली\nशाखा","46","","","",""],["म्याद तामेली\nशाखा","४७","","","",""],["म्याद तामेली\nशाखा","४८","","","",""],["म्याद तामेली\nशाखा","myad.dckathmandu@supremecourt.gov.np","myad.dckathmandu@supremecourt.gov.np","myad.dckathmandu@supremecourt.gov.np","myad.dckathmandu@supremecourt.gov.np","myad.dckathmandu@supremecourt.gov.np"],["मेलमिलाप शाखा","1","ना.सु.","उमा महत बस्नेत","9841805526",""],["मेलमिलाप शाखा","2","डिठ्ठा","बिन्दु खनाल","9863635182",""],["मेलमिलाप शाखा","3","तामेलदार","निशा पौडेल","9840422734",""],["मेलमिलाप शाखा","","","","",""],["","melmilap.dckathmandu@supremecourt.gov.np","melmilap.dckathmandu@supremecourt.gov.np","melmilap.dckathmandu@supremecourt.gov.np","melmilap.dckathmandu@supremecourt.gov.np","melmilap.dckathmandu@supremecourt.gov.np"],["दर्ता चलानी\nचौथो भवन","1","डिठ्ठा","सम्झना बराल","9843028817","चौथो भवन"],["दर्ता चलानी\nचौथो भवन","2","डिठ्ठा (करार)","रश्मिला चौलागाई","9861917548","चौथो भवन"],["दर्ता चलानी\nचौथो भवन","3","डिठ्ठा(करार)","भावना घिमिरे लुइटेल","9841438389","चौथो भवन"],["दर्ता चलानी\nचौथो भवन","4","डिठ्ठा(करार)","रञ्जना भट्टराई","9843242538","चौथो भवन"],["दर्ता चलानी\nचौथो भवन","5","डिठ्ठा (करार)","असिम मानन्धर","9849085980","चौथो भवन"],["दर्ता चलानी\nचौथो भवन","6","","","","सोधपुछ"],["दर्ता चलानी\nचौथो भवन","७","","","",""],["","","","","",""],["दर्ता चलानी\nदोस्रो भवन","","","","",""],["दर्ता चलानी\nदोस्रो भवन","1","डिठ्ठा (करार)","अनु चौरसिया","9840595358","दोस्रो भवन"],["दर्ता चलानी\nदोस्रो भवन","2","","","",""],["दर्ता चलानी\nदोस्रो भवन","mudda.dckathmandu@supremecourt.gov.np","mudda.dckathmandu@supremecourt.gov.np","mudda.dckathmandu@supremecourt.gov.np","mudda.dckathmandu@supremecourt.gov.np","mudda.dckathmandu@supremecourt.gov.np"],["सूचना कक्ष","1","का.स.","उदयचन्द्र खत्री","984184623\n\n4","चौथो भवन भवन भवन"],["सूचना कक्ष","helpdesk.dckathmandu@supremecourt.gov.np","helpdesk.dckathmandu@supremecourt.gov.np","helpdesk.dckathmandu@supremecourt.gov.np","helpdesk.dckathmandu@supremecourt.gov.np","helpdesk.dckathmandu@supremecourt.gov.np"],["लेखा शाखा","१","लेखा अधिकृत","हरिकृष्ण देवकोटा","9841739132",""],["लेखा शाखा","2","लेखापाल","रोहित कुमार आचार्य","9852835555",""],["लेखा शाखा","3","लेखापाल","चन्द्र राज गौतम","९८५१३३४०५४",""],["लेखा शाखा","4","सहलेखापाल","लक्ष्मण थापा","९८६४७३५१८३",""],["लेखा शाखा","5","का.स. (करार)","जनकराज सुवेदी","9841458241",""],["अभिलेख\nशाखा","शाखा अधिकृत","शाखा अधिकृत","सूर्य प्रसाद दाहाल","9852088032",""],["अभिलेख\nशाखा","१\nर\n३","","","",""],["अभिलेख\nशाखा","१\nर\n३","","","",""],["अभिलेख\nशाखा","१\nर\n३","डिठ्ठा","हिरालाल सुनार","९८४८८१२०८८",""],["अभिलेख\nशाखा","१\nर\n३","ना.सु.","तिलक प्रसाद अधिकारी","9849245902",""],["अभिलेख\nशाखा","२","","","",""],["अभिलेख\nशाखा","२","ना.सु. (काज)","देवी खड्का","9842660108",""],["अभिलेख\nशाखा","२","डिठ्ठा","लक्ष्मी देवी आचार्य","९८६४६८९३३३",""],["अभिलेख\nशाखा","४","ना.सु","शालिकराम पाण्डे","9841150261",""],["अभिलेख\nशाखा","४","ना.सु.","लक्ष्मी ढकाल","9848160233",""],["अभिलेख\nशाखा","४","डिठ्ठा","पोष प्रसाद खतिवडा","9841461532",""],["अभिलेख\nशाखा","४","","","",""],["अभिलेख\nशाखा","","","","",""],["अभिलेख\nशाखा","५","ना.सु.","अवनिश कुमार सिंह","9765270624",""],["अभिलेख\nशाखा","५","","","",""],["अभिलेख\nशाखा","५","डिठ्ठा","सुनिल पण्डित क्षेत्री","9843143408",""],["अभिलेख\nशाखा","","का.स. (ज्यालादारी)","डोलमाया खत्री","9844238485",""],["अभिलेख\nशाखा","","का.स.","चित्र प्रसाद नेपाल","9841990828",""],["अभिलेख\nशाखा","","","","",""],["अभिलेख\nशाखा","","","","",""],["अभिलेख\nव्यवस्थापन/ Digitalization","","","","",""],["अभिलेख\nव्यवस्थापन/ Digitalization","","","","",""],["सूचना प्रविधि\nशाखा","1","सि.ने.स.प.\n(करार)","सुरेन्द्रमान सिंह","9841202628",""],["सूचना प्रविधि\nशाखा","2","ने.स.प.\n(करार)","किरण नेपाल","9861155505",""],["स्टोर समेत","१","ना.सु.","जीवन ज्योति भण्डारी","9845978105",""],["स्टोर समेत","2","का.स.","गोपालजंग थापा","९८४३६२६५३८",""],["स्टोर समेत","","","","",""],["स्टोर समेत","store.dckathmandu@supremecourt.gov.np","store.dckathmandu@supremecourt.gov.np","store.dckathmandu@supremecourt.gov.np","store.dckathmandu@supremecourt.gov.np","store.dckathmandu@supremecourt.gov.np"],["जिन्सी शाखा","१","नायब सुब्बा (काज)","अम्बर बहादुर पुलामी (रमाना हुन बाँकी)","9844247791",""],["जिन्सी शाखा","0","","","",""],["जिन्सी शाखा","","","","",""],["जिन्सी शाखा","jinsi.dckathmandu@supremecourt.gov.np","jinsi.dckathmandu@supremecourt.gov.np","jinsi.dckathmandu@supremecourt.gov.np","jinsi.dckathmandu@supremecourt.gov.np","jinsi.dckathmandu@supremecourt.gov.np"],["वैतनिक वकिल","१","बैतनिक का.व्य.","दिलमाया योञ्जन\n\nखत्री","9७४३९०३११९",""],["पुस्तकालय","1","पुस्तकालय सहायक","अनुपमा उपाध्याय","9860314159",""],["फैसला\nकार्यान्वयन","1","फै.का.अ","धनबहादुर कार्की","9851039385",""],["फैसला\nकार्यान्वयन","२","तहसिलदार","राजेन्द्र कुरुम्बाङ्ग","9847600777",""],["लगत शाखा","3.","ना.सु.","तेजेन्द्र प्रसाद कँडेल","9846269592",""],["लगत शाखा","4","ना सु(काज)","विद्या भण्डारी","9846777679",""],["लगत शाखा","5","ना सु","निम बहादुर थापा","९८48062293",""],["लगत शाखा","६","क.अ.(करार)","उर्मिला भट्टराई","9849511875",""],["लगत शाखा","7","डिठ्ठा","गोर्ख बहादुर बिष्ट","9860012493",""],["लगत शाखा","८","तामेलदार","नृप बिष्ट","9843646997",""],["लगत शाखा","9","तामेलदार","बालकृष्ण डाँगर","9866255227",""],["लगत शाखा","10","का.स.","सहकुल घिमिरे","98493355;98",""],["लगत शाखा","lagat.dckathmandu@supremecourt.gov.np","lagat.dckathmandu@supremecourt.gov.np","lagat.dckathmandu@supremecourt.gov.np","lagat.dckathmandu@supremecourt.gov.np","lagat.dckathmandu@supremecourt.gov.np"],["तहसिला शाखा 1","1.","ना.सु","शेर बहादुर थापा","9848278411",""],["तहसिला शाखा 1","2","ना.सु.","देविलाल थापा","9745434158",""],["तहसिला शाखा 1","३.","ना.सु.","प्रमोद पौडेल","9841768319",""],["तहसिल शाखा 2","1.","ना.सु.","जीवन राना मगर","9841763966",""],["तहसिल शाखा 2","2","ना सु","बद्रि प्रसाद नेपाल","",""],["तहसिल शाखा 2","3","ना.सु.","राजबहादुर राउत","9843922575",""],["तहसिल शाखा 2","4","ना.सु.","विरान सिंह","9848857437",""],["तहसिल शाखा 2","","","","",""],["तहसिल शाखा 2","tahasil.dckathmandu@supremecourt.gov.np","tahasil.dckathmandu@supremecourt.gov.np","tahasil.dckathmandu@supremecourt.gov.np","tahasil.dckathmandu@supremecourt.gov.np","tahasil.dckathmandu@supremecourt.gov.np"],["तहसिल शाखा 3","1.","ना.सु.","राजेन्द्रप्रसाद न्यौपाने","9868309364",""],["तहसिल शाखा 3","२.","ना.सु.","आधार शर्मा","9858030172",""],["तहसिल शाखा 3","","","","",""],["तहसिल शाखा 3","४.","डिठ्ठा","बिपिन स्वार","9849659396",""],["तहसिल शाखा 4","1.","ना सु","गोविन्दबहादुर खाती","9841632381",""],["तहसिल शाखा 4","2.","ना.सु.","पुरुषोत्तम गुरागाई","9841585618",""],["तहसिल शाखा 4","3.","डिठ्ठा","रामकाजी पण्डित","9841860193",""],["तहसिल शाखा 4","4","का.स.(करार)","टेकबहादुर अधिकारी","9849372948",""],["मुल्तवी शाखा","1","शा.अ.","सावित्रा काफ्ले","9851322999",""],["मुल्तवी शाखा","2","डिठ्ठा","शंकरसिंह विष्ट","9848884002",""],["मुल्तवी शाखा","3","","","",""],["मुल्तवी शाखा","4","","","",""],["मिसिल व्यवस्थापन","१","डिठ्ठा","पदम बहादुर भण्डारी","9841881007","रमाना हुन बाँकी"],["मिसिल व्यवस्थापन","2","डिठ्ठा","कृष्णहरी बम्जन","9841245304",""],["मिसिल व्यवस्थापन","3","","","",""],["मिसिल व्यवस्थापन","4","का.स.","ज्ञानकुमार पुतुवार","9841989624",""],["चिठ्ठीपत्र","1","का.स.(करार)","सविन दाहाल","9840094610",""],["चिठ्ठीपत्र","२","का.स.(करार)","रामचन्द्र महतो","9817960865",""],["हलुका सवारी चालक","1","ह.स.चा. (करार)","नवराज गौतम","9841417961",""],["हलुका सवारी चालक","२","ह.स.चा. (करार)","धर्मनारायण महर्जन","9841575305",""],["हलुका सवारी चालक","३","ह.स.चा. (करार)","रिक्मप्रसाद नेपाल","9849982006",""],["फैसला लेखन","","","","",""],["फैसला लेखन","","","","",""],["फैसला लेखन","मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754","मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754","मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754","मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754","मुल भवन तेस्रो तल्ला कोठा नं. 1 को इजलास र 1 नं. चेम्बर –\nका.स.(करार) तुलसी भुजेल – 9841746358\n\nमुल भवन तेस्रो तल्ला कोठा नं. २ एवं 2 र 3 नं. चेम्बर –\nका.स.(करार) एकप्रसाद घिमिरे – 9841977754"]]}];
+
 const nepDigits={'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
 function nepNorm(s){return String(s||'').normalize('NFC').replace(/[‌‍]/g,'').replace(/[०-९]/g,d=>nepDigits[d]||d).replace(/[ी]/g,'ि').replace(/[ू]/g,'ु').replace(/[शष]/g,'स').replace(/[ङणञ]/g,'न').replace(/ं/g,'न्').replace(/व/g,'ब').replace(/\s+/g,' ').trim().toLowerCase();}
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-const ENG_NAME_MAP={
-  'रामप्रसाद':'Ram Prasad','राम प्रसाद':'Ram Prasad','आचार्य':'Acharya','कुमार':'Kumar','बहादुर':'Bahadur','प्रसाद':'Prasad','देवी':'Devi','माया':'Maya','लक्ष्मी':'Laxmi','कृष्ण':'Krishna','राज':'Raj','नारायण':'Narayan','नाथ':'Nath','कुमारी':'Kumari','श्री':'Shree','चुरामन':'Churaman','खड्का':'Khadka','दिवाकर':'Diwakar','भट्ट':'Bhatt','उमानाथ':'Umanath','गौतम':'Gautam','ईश्वर':'Ishwar','पराजुली':'Parajuli','पीताम्बर':'Pitambar','शर्मा':'Sharma','हरिप्रसाद':'Hari Prasad','कोइराला':'Koirala','ईश्वरी':'Ishwari','भण्डारी':'Bhandari','तेज':'Tej','आत्मदेव':'Atmadev','जोशी':'Joshi','सुदर्शन':'Sudarshan','लामिछाने':'Lamichhane','खिमानन्द':'Khimananda','भुषाल':'Bhusal','चन्द्रकान्त':'Chandrakant','पौडेल':'Poudel','दण्डपाणि':'Dandapani','माधवप्रसाद':'Madhav Prasad','सुवेदी':'Subedi','मणिराम':'Maniram','न्यौपाने':'Neupane','बलराम':'Balram','लम्साल':'Lamsal','बालकृष्ण':'Bal Krishna','वाग्ले':'Wagle','जगतबहादुर':'Jagat Bahadur','तिलकबहादुर':'Tilak Bahadur','कार्की':'Karki','रामचन्द्र':'Ram Chandra','ध्रुवराज':'Dhruv Raj','श्याम':'Shyam','बिहारी':'Bihari','मौर्य':'Maurya','ठाकुरप्रसाद':'Thakur Prasad','खरेल':'Kharel','विष्णुप्रसाद':'Bishnu Prasad','अवस्थी':'Awasthi','आनन्दप्रसाद':'Ananda Prasad','श्रेष्ठ':'Shrestha','टेकबहादुर':'Tek Bahadur','नवराज':'Navaraj','दुलाल':'Dulal','हर्कबहादुर':'Harka Bahadur','क्षेत्री':'Chhetri','तारादेवी':'Tara Devi','महर्जन':'Maharjan','भरत':'Bharat','घिमिरे':'Ghimire','सोफिया':'Sofiya','कुटु':'Kutu','सन्दिप':'Sandip','के.सी.':'K.C.','टेक':'Tek','विवेक':'Vivek','सिंह':'Singh','चन्दा':'Chanda','बेल्वासे':'Belbase','अस्मिता':'Asmita','डाँगी':'Dangi','शेर':'Sher','भुल':'Bhul','राजन':'Rajan','बाबुराम':'Baburam','दीपा':'Dipa','दिपा':'Dipa','सुरुची':'Suruchi','हमाल':'Hamal','आशुतोष':'Ashutosh','दनुवार':'Danuwar','श्रीराम':'Shriram','मेघनाथ':'Meghnath','उप्रेती':'Upreti','नारायण':'Narayan','मुराउ':'Murau','बिष्णु':'Bishnu','गणेश':'Ganesh','टेकु':'Teku','खत्री':'Khatri','प्रतिभा':'Pratibha','रिता':'Rita','चौधरी':'Chaudhary','भेषकुमारी':'Bhesh Kumari','अधिकारी':'Adhikari','कविता':'Kabita','प्रजापति':'Prajapati','बिनोद':'Binod','थापा':'Thapa','मुक्तिनाथ':'Muktinath','खनाल':'Khanal','कमला':'Kamala','पोख्रेल':'Pokharel','मनिका':'Manika','सिटौला':'Sitaula','पद्मादेवी':'Padma Devi','गणेश':'Ganesh','शाही':'Shahi','पुष्पा':'Pushpa','अनिता':'Anita','विष्ट':'Bista','धनकुमारी':'Dhan Kumari','बुढाथोकी':'Budhathoki','राधाकृष्ण':'Radhakrishna','रिजाल':'Rijal','बबिता':'Babita','ज्योति':'Jyoti','रेग्मी':'Regmi','प्रेमप्रकाश':'Prem Prakash','ओमलाल':'Omlal','यादव':'Yadav','संगिता':'Sangita','मिना':'Mina','प्रभा':'Prabha','फ्युवा':'Phyuwa','झविन्द्र':'Jhabindra','गैरै':'Gairai','आर्जुराणा':'Arju Rana','भवनाथ':'Bhawanath','खतिवडा':'Khatiwada','कुमारी':'Kumari','भजन':'Bhajan','सोडारी':'Sodari','सम्झना':'Samjhana','भट्टराई':'Bhattarai','मिसुराणा':'Misu Rana','लक्ष्मी':'Laxmi','नन्दन':'Nandan','गुप्ता':'Gupta','तामाङ':'Tamang','गजेन्द्र':'Gajendra','महर':'Mahar','संजिता':'Sanjita','गमानसिंह':'Gaman Singh','वि.क.':'B.K.','सन्तोष':'Santosh','किशोर':'Kishor','पुरी':'Puri','लता':'Lata','शिव':'Shiv','अनन्या':'Ananya','नवजीवन':'Navajeevan','नेपाल':'Nepal','सुशिला':'Sushila','पन्थी':'Panthi','विनय':'Binay','ढकाल':'Dhakal','प्रकाश':'Prakash','भगवती':'Bhagawati','सुस्मिता':'Sushmita','सापकोटा':'Sapkota','देउमान':'Deuman','मुखिया':'Mukhiya','महेश':'Mahesh','सागर':'Sagar','युवराज':'Yubaraj','रमेश':'Ramesh','श्रीकृष्ण':'Shri Krishna','सुस्मिता':'Sushmita','अंगाई':'Angai','खगेन्द्र':'Khagendra','बिमल':'Bimal','शशि':'Shashi','उमेश':'Umesh','दिपकप्रसाद':'Dipak Prasad','दिपक':'Dipak','बन्दना':'Bandana','मिश्र':'Mishra','नबल':'Nabal','किशोर':'Kishor','साह':'Sah','रमा':'Rama','सिर्जना':'Sirjana','परशुराम':'Parshuram','पण्डित':'Pandit','मैयादेवी':'Maiya Devi','थारु':'Tharu','विश्वराज':'Bishwaraj','कुँइकेल':'Kuinkel','दुर्गालक्ष्मी':'Durga Laxmi','पवित्र':'Pabitra','लिम्बु':'Limbu','नरेश':'Naresh','भक्तराज':'Bhakta Raj','आदित्य':'Aditya','साधना':'Sadhana','देउवा':'Deuwa','सानुमाया':'Sanumaya','विश्‍वकर्मा':'Bishwakarma','उर्मिला':'Urmila','दिलकुमारी':'Dil Kumari','छन्त्याल':'Chhantyal','लक्ष्मण':'Laxman','कंडेल':'Kandel','खुलाल':'Khulal','रबिनकुमार':'Rabin Kumar','रजक':'Rajak','शारदादेवी':'Sharada Devi','सिग्देल':'Sigdel','प्रशान्त':'Prashant','काफ्ले':'Kafle','रामेश्वर':'Rameshwar','पदम':'Padam','गुरुङ्ग':'Gurung','चन्द्रकला':'Chandrakala','अर्याल':'Aryal','रिनजिन':'Rinjin','अंदु':'Andu','लामा':'Lama','भावना':'Bhawana','चपाईँ':'Chapai','ज्ञान':'Gyan','आब्या':'Abya','फुलमाया':'Fulmaya','रमेश':'Ramesh','नारायणी':'Narayani','दिनेश':'Dinesh','देवकोटा':'Devkota','दिपेन्द्र':'Dipendra','भुपेन्द्र':'Bhupendra','अछामी':'Achhami','केशव':'Keshav','प्रमोद':'Pramod','पुजा':'Puja','कमलराज':'Kamal Raj','सरिता':'Sarita','माया':'Maya','घर्ती':'Gharti','रामशंकर':'Ram Shankar','उपाध्याय':'Upadhyay','शान्ता':'Shanta','डिल्लीराम':'Dilliram','पार्वती':'Parbati','श्यामसुन्दर':'Shyam Sundar','महतो':'Mahato','मगरनी':'Magarni','विनय':'Binay','फुयाल':'Phuyal','दीपक':'Dipak','बस्याल':'Basyal','राई':'Rai','अद्वितीय':'Adwitiya','भुजेल':'Bhujel','मनिता':'Manita','सुनिता':'Sunita','कुमाल':'Kumal','तारानाथ':'Taranath','जनार्दन':'Janardan','ललित':'Lalit','सरीता':'Sarita','पहरी':'Pahari','तिमल्सिना':'Timsina','राधा':'Radha','सरोज':'Saroj','शर्मिला':'Sharmila','संझा':'Sanjha','हिम्मत':'Himmat','बोहरा':'Bohara','बिन्दुकुमारी':'Bindu Kumari','थारू':'Tharu','अनुजा':'Anuja','देवकी':'Devaki','खतिवडा':'Khatiwada','सुरोज':'Suroj','रबिना':'Rabina','जुग्जाली':'Jugjali','सुष्मा':'Sushma','तेजबहादुर':'Tej Bahadur','राई':'Rai','गीता':'Gita','सेढाई':'Sedhai','शुसिल':'Sushil','मगर':'Magar','रजनी':'Rajani','थानेश्वर':'Thaneshwar','वली':'Wali','रौशन':'Raushan','कुशवाहा':'Kushwaha','भोजराज':'Bhoj Raj','आदर्शकुमार':'Adarsha Kumar','सहनी':'Sahani','अर्पणा':'Arpana','कुवँर':'Kunwar','सन्त':'Santa','बस्नेत':'Basnet','मनिष':'Manish','शुसिला':'Sushila','दीपा':'Dipa','तिमसिना':'Timsina','मुस्ताक':'Mustak','अहमद':'Ahmad','खान':'Khan','पार्वता':'Parbata','सापकोटा':'Sapkota','दिक्षा':'Diksha'
-};
-const DEV_MAP={अ:'a',आ:'aa',इ:'i',ई:'i',उ:'u',ऊ:'u',ए:'e',ऐ:'ai',ओ:'o',औ:'au',ऋ:'ri',क:'k',ख:'kh',ग:'g',घ:'gh',ङ:'ng',च:'ch',छ:'chh',ज:'j',झ:'jh',ञ:'ny',ट:'t',ठ:'th',ड:'d',ढ:'dh',ण:'n',त:'t',थ:'th',द:'d',ध:'dh',न:'n',प:'p',फ:'ph',ब:'b',भ:'bh',म:'m',य:'y',र:'r',ल:'l',व:'b',श:'sh',ष:'sh',स:'s',ह:'h',क्ष:'ksh',त्र:'tr',ज्ञ:'gy'};
-const MATRA={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','े':'e','ै':'ai','ो':'o','ौ':'au','ृ':'ri'};
-function titleCaseRoman(s){return s.replace(/\b[a-z]/g,c=>c.toUpperCase()).replace(/\s+/g,' ').trim();}
-function romanWord(w){w=(w||'').replace(/[()]/g,'').trim(); if(!w)return ''; if(ENG_NAME_MAP[w])return ENG_NAME_MAP[w]; if(/[A-Za-z]/.test(w))return w; let out=''; for(let i=0;i<w.length;i++){let ch=w[i], next=w[i+1]; if(ch==='्'){continue;} if(DEV_MAP[ch]){let r=DEV_MAP[ch]; if(next==='्'){out+=r; i++; continue;} if(MATRA[next]){out+=r+MATRA[next]; i++; continue;} out+=r+'a'; continue;} if(MATRA[ch]){out+=MATRA[ch]; continue;} if(ch==='ँ'||ch==='ं'){out+='n'; continue;} if(ch==='.')out+='.'; else if(/[\s\-]/.test(ch))out+=' ';}
-  out=out.replace(/aa/g,'a').replace(/([a-z])a$/,'$1').replace(/([kgcjtdnpbmyrlsh])a(?=[kgcjtdnpbmyrlsh][a-z])/g,'$1'); return titleCaseRoman(out);
+
+const TABLE_ICONS=[
+  `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
+  `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+];
+
+let activeTable=0,activeRow=1,matches=[],matchIndex=-1;
+
+function looksSerial(v){return /^[0-9०-९]+[.]?$/.test(String(v||'').trim());}
+function uniqueNonEmpty(values,section=''){
+  const out=[],seen=new Set(),sec=String(section||'').trim();
+  values.forEach(v=>{v=String(v||'').trim();if(!v)return;const key=v.replace(/\s+/g,' ');if(key===sec.replace(/\s+/g,' '))return;if(seen.has(key))return;seen.add(key);out.push(v);});
+  return out;
 }
-function romanName(name){name=String(name||'').replace(/\s+/g,' ').trim(); if(!name || /[A-Za-z]/.test(name))return ''; let parts=name.split(/\s+/).filter(Boolean).map(romanWord).filter(Boolean); return titleCaseRoman(parts.join(' '));}
-function stripExistingEnglish(name){return String(name||'').replace(/\s*\([A-Za-z][A-Za-z .'-]*\)\s*$/,'').trim();}
-function appendEnglishName(name){name=stripExistingEnglish(name); let en=romanName(name); if(!en)return name; return name+' <span class="en-name">('+esc(en)+')</span>';}
-function annotateLine(rawLine, opts={}){let line=String(rawLine||''); if(!/[\u0900-\u097F]/.test(line) || /Email\s*id/i.test(line))return line;
-  if(opts.nameOnly) return appendEnglishName(line);
-  line=line.replace(/((?:डा\.\s*)?श्री\s+)([\u0900-\u097F.\s‍‌]+)$/g,(m,p,n)=>p+appendEnglishName(n));
-  const prefix='((?:(?:इ|ई|शा|ना|क)\\.\\s*अ\\.|ना\\.\\s*सु\\.|क\\.\\s*अ\\.|शा\\.\\s*अ\\.|इ\\.\\s*अ\\.|ई\\.\\s*अ\\.|डिठ्ठा|का\\.\\s*स\\.|तामेलदार|ह\\.\\s*स\\.\\s*चा\\.|सुब्बा|लेखापाल|स्रेस्तेदार|तहसिलदार)(?:\\s*\\([^)]*\\))?\\s*)';
-  const re=new RegExp('^\\s*'+prefix+'([\\u0900-\\u097F.\\s‍‌]+?)(?=\\s*(?:[-–:]|[0-9०-९]{7,}|\\(|$))');
-  line=line.replace(re,(m,p,n)=>m.replace(n,appendEnglishName(n)));
-  return line;
+
+function renderCell(text){
+  let html=esc(text).split('\n').map(line=>{
+    line=line.replace(/(Email\s*id\s*:?\s*)([^\s<]+)/ig,'$1<span class="email-link">$2</span>');
+    line=line.replace(/([0-9०-९]{7,})/g,'<span class="phone">$1</span>');
+    return '<div class="line">'+(line||'&nbsp;')+'</div>';
+  }).join('');
+  return html;
 }
-function renderCell(text, opts={}){let html=esc(text).split('\n').map(line=>{line=annotateLine(line, opts);line=line.replace(/(Email\s*id\s*:\s*[^\s<]+)/ig,'<span class="email">$1</span>');line=line.replace(/([0-9०-९]{7,})/g,'<span class="phone">$1</span>');return '<div class="line">'+(line||'&nbsp;')+'</div>';}).join(''); return html;}
-let activeTable=0, activeRow=1, matches=[], matchIndex=-1;
-function init(){document.getElementById('court').textContent=DOC_PARAS[0]||'काठमाडौँ जिल्ला अदालत';document.getElementById('docDate').textContent=DOC_PARAS[1]||'';document.getElementById('pageTitle').textContent=(DOC_PARAS[0]||'काठमाडौँ जिल्ला अदालत')+' — कर्मचारी विवरण';renderTabs();renderTables();renderNav();applySearch();}
-function renderTabs(){const el=document.getElementById('tabs');el.innerHTML=TABLES.map((t,i)=>`<button class="tab ${i===activeTable?'active':''}" data-i="${i}"><b>${esc(t.title)}</b><span>${Math.max(0,t.rows.length-1)} data rows · ${t.rows[0]?.length||0} columns</span></button>`).join('');el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTable=+b.dataset.i;activeRow=1;renderTabs();renderNav();scrollToRow(activeTable,activeRow);});}
-function renderTables(){const wrap=document.getElementById('tables');wrap.innerHTML=TABLES.map((t,ti)=>{let head=t.rows[0]||[];let body=t.rows.slice(1);return `<section class="table-card" id="tableCard-${ti}"><div class="card-title"><h2>${esc(t.title)}</h2><small>${body.length} rows</small></div><div class="table-wrap"><table class="${ti===0?'t1':'t2'}"><thead><tr>${head.map(h=>`<th>${renderCell(h)}</th>`).join('')}</tr></thead><tbody>${body.map((r,ri)=>`<tr id="row-${ti}-${ri+1}" data-ti="${ti}" data-ri="${ri+1}">${r.map((c,ci)=>`<td>${renderCell(c,{nameOnly:(ti===1&&ci===3), judge:(ti===0&&ci===1), employeeBlock:(ti===0&&ci===2)})}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;}).join('');document.querySelectorAll('tbody tr').forEach(tr=>{tr.dataset.search=nepNorm(tr.textContent);tr.onclick=()=>{activeTable=+tr.dataset.ti;activeRow=+tr.dataset.ri;renderTabs();renderNav();setActiveRow();localStorage.setItem('courtEmployeeActive',JSON.stringify({activeTable,activeRow}));};});let saved=localStorage.getItem('courtEmployeeActive');try{if(saved){let s=JSON.parse(saved);activeTable=s.activeTable||0;activeRow=s.activeRow||1;}}catch(e){}setActiveRow();}
-function rowTitle(ti, ri){let r=TABLES[ti].rows[ri]||[];if(ti===0)return [r[0]||'', (r[1]||'').replace(/\n/g,' '), (r[3]||'').replace(/\n/g,' ')];return [r[1]||'', r[3]||'', (r[0]||'').replace(/\n/g,' '), r[2]||'', r[5]||''];}
-function renderNav(){const filter=nepNorm(document.getElementById('navFilter').value);const el=document.getElementById('navlist');let rows=TABLES[activeTable].rows.slice(1);el.innerHTML=rows.map((r,idx)=>{let ri=idx+1, title=rowTitle(activeTable,ri);let rowEl=document.getElementById(`row-${activeTable}-${ri}`);let text=nepNorm(rowEl?rowEl.textContent:title.join(' '));let hide=filter && !text.includes(filter);return `<div class="navitem ${ri===activeRow?'active':''} ${hide?'hidden':''}" data-ri="${ri}"><div class="n1">${esc(title[0]||('Row '+ri))}. ${esc(title[1]||'')}</div><div class="n2">${esc(title.slice(2).filter(Boolean).join(' · '))}</div></div>`;}).join('');el.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>{activeRow=+n.dataset.ri;scrollToRow(activeTable,activeRow);setActiveRow();renderNav();});highlightQuery(document.getElementById('q').value,true);}
-function setActiveRow(){document.querySelectorAll('tr.rowActive').forEach(x=>x.classList.remove('rowActive'));let tr=document.getElementById(`row-${activeTable}-${activeRow}`);if(tr)tr.classList.add('rowActive');}
-function scrollToRow(ti,ri){let card=document.getElementById(`tableCard-${ti}`);let tr=document.getElementById(`row-${ti}-${ri}`);if(card&&tr){card.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>tr.scrollIntoView({behavior:'smooth',block:'center'}),150);}}
+
+function table2DisplayRow(r){
+  const section=r[0]||'';
+  let detail='';
+  if(looksSerial(r[1])){
+    const parts=[];
+    if(r[2])parts.push('<span style="color:#475569;font-size:12px;font-weight:700">'+esc(r[2])+'</span>');
+    if(r[3])parts.push('<strong>'+esc(r[3])+'</strong>');
+    if(r[4])parts.push('<span class="phone">'+esc(r[4])+'</span>');
+    if(r[5])parts.push('<span style="color:#64748b;font-size:12px">'+esc(r[5])+'</span>');
+    detail=parts.join(' · ');
+  }else{
+    const vals=uniqueNonEmpty((r||[]).slice(1),section);
+    detail=vals.map(v=>renderCell(v)).join('');
+  }
+  return [section,detail||'&nbsp;'];
+}
+
+function displayRowsForTable(t,ti){
+  if(ti!==1)return t.rows;
+  const body=t.rows.slice(1).map(table2DisplayRow);
+  return [['शाखा','विवरण'],...body];
+}
+
+function init(){
+  updateBannerChips();
+  renderTabs();renderTables();renderNav();applySearch();
+}
+
+function updateBannerChips(){
+  document.getElementById('chipT1').textContent='फाँट: '+(TABLES[0].rows.length-1);
+  document.getElementById('chipT2').textContent='कर्मचारी: '+(TABLES[1].rows.length-1);
+}
+
+function renderTabs(){
+  const el=document.getElementById('sbTabs');
+  el.innerHTML=TABLES.map((t,i)=>{
+    const dr=displayRowsForTable(t,i);
+    return `<button class="sb-tab ${i===activeTable?'active':''}" data-i="${i}">
+      <div class="tab-icon">${TABLE_ICONS[i]||TABLE_ICONS[0]}</div>
+      <div class="tab-text"><b>${esc(t.title)}</b><span>${Math.max(0,t.rows.length-1)} पङ्क्तिहरू</span></div>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('.sb-tab').forEach(b=>b.onclick=()=>{activeTable=+b.dataset.i;activeRow=1;renderTabs();renderNav();scrollToRow(activeTable,activeRow);});
+}
+
+function renderTables(){
+  const wrap=document.getElementById('tables');
+  wrap.innerHTML=TABLES.map((t,ti)=>{
+    const rows=displayRowsForTable(t,ti),head=rows[0]||[],body=rows.slice(1);
+    const icon=TABLE_ICONS[ti]||TABLE_ICONS[0];
+    return `<section class="table-card" id="tableCard-${ti}">
+      <div class="card-hdr">
+        <div class="card-hdr-left">
+          <div class="card-hdr-icon">${icon}</div>
+          <h2>${esc(t.title)}</h2>
+        </div>
+        <div class="card-hdr-right">
+          <span class="badge gray">${body.length} पङ्क्ति</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="${ti===0?'t1':'t2'}">
+          <thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${body.map((r,ri)=>`<tr id="row-${ti}-${ri+1}" data-ti="${ti}" data-ri="${ri+1}">${
+            r.map((c,ci)=>{
+              if(ti===1&&ci===1) return `<td>${c}</td>`;
+              let content=renderCell(c);
+              if(ti===0&&ci===3&&c.trim()){
+                content=`<span class="loc-pill"><svg class="lucide" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(c)}</span>`;
+              }
+              return `<td>${content}</td>`;
+            }).join('')
+          }</tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </section>`;
+  }).join('');
+
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    tr.dataset.search=searchKey(tr.textContent);
+    tr.onclick=()=>{activeTable=+tr.dataset.ti;activeRow=+tr.dataset.ri;renderTabs();renderNav();setActiveRow();};
+  });
+  setActiveRow();
+}
+
+function rowTitle(ti,ri){
+  let r=TABLES[ti].rows[ri]||[];
+  if(ti===0)return [r[0]||'Row '+(ri),(r[1]||'').replace(/\n/g,' ')];
+  if(looksSerial(r[1]))return [r[0]||'',r[3]||'',r[2]||''];
+  return [r[0]||'Row '+ri];
+}
+
+function renderNav(){
+  const filterRaw=document.getElementById('navFilter').value;
+  const el=document.getElementById('navlist');
+  let rows=TABLES[activeTable].rows.slice(1);
+  let visCount=0;
+  el.innerHTML=rows.map((r,idx)=>{
+    let ri=idx+1,title=rowTitle(activeTable,ri);
+    let rowEl=document.getElementById(`row-${activeTable}-${ri}`);
+    let text=rowEl?rowEl.textContent:title.join(' ');
+    let hide=filterRaw&&!rowMatches(text,filterRaw,{...getSearchOptions(),filterRows:false});
+    if(!hide)visCount++;
+    return `<div class="navitem ${ri===activeRow?'active':''} ${hide?'hidden':''}" data-ri="${ri}">
+      <div class="n1">${esc(title[0]||'पङ्क्ति '+ri)}</div>
+      <div class="n2">${esc(title.slice(1).filter(Boolean).join(' · '))}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('navCount').textContent=visCount+' / '+rows.length;
+  el.querySelectorAll('.navitem').forEach(n=>n.onclick=()=>{activeRow=+n.dataset.ri;scrollToRow(activeTable,activeRow);setActiveRow();renderNav();});
+  highlightQuery(document.getElementById('q').value,true);
+}
+
+function setActiveRow(){
+  document.querySelectorAll('tr.rowActive').forEach(x=>x.classList.remove('rowActive'));
+  let tr=document.getElementById(`row-${activeTable}-${activeRow}`);
+  if(tr)tr.classList.add('rowActive');
+}
+function scrollToRow(ti,ri){
+  let card=document.getElementById(`tableCard-${ti}`);
+  let tr=document.getElementById(`row-${ti}-${ri}`);
+  if(card&&tr){card.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>tr.scrollIntoView({behavior:'smooth',block:'center'}),150);}
+}
+
 function escapeRegExp(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-function clearMarks(){document.querySelectorAll('mark').forEach(m=>{let t=document.createTextNode(m.textContent);m.replaceWith(t);});}
-function markText(root,re){let walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){let p=node.parentElement;if(!p||p.closest('mark,script,style'))return NodeFilter.FILTER_REJECT;return re.test(node.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});let nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{let text=node.nodeValue;re.lastIndex=0;let frag=document.createDocumentFragment(),last=0,m;while((m=re.exec(text))){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));let mk=document.createElement('mark');mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;if(m[0].length===0)re.lastIndex++;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.replaceWith(frag);});}
-function highlightQuery(raw,navOnly=false){raw=String(raw||'').trim();if(!raw)return;if(!/[A-Za-z0-9०-९ऀ-ॿ]/.test(raw))return;let re=new RegExp(escapeRegExp(raw),'gi');let selector=navOnly?'#navlist .navitem:not(.hidden)':'tbody tr:not(.hidden), #navlist .navitem:not(.hidden)';document.querySelectorAll(selector).forEach(el=>markText(el,re));}
-function applySearch(){let rawQ=document.getElementById('q').value;let q=nepNorm(rawQ);clearMarks();matches=[];let visible=0,total=0;document.querySelectorAll('tbody tr').forEach(tr=>{total++;let ok=!q || tr.dataset.search.includes(q);tr.classList.toggle('hidden',!ok);if(ok) visible++;if(q && ok) matches.push(tr);});document.getElementById('rowCount').textContent=`${visible} / ${total} rows`;document.getElementById('matchCount').textContent=`${matches.length} matches`;matchIndex=matches.length?0:-1;if(matches.length){let tr=matches[0];activeTable=+tr.dataset.ti;activeRow=+tr.dataset.ri;renderTabs();renderNav();setActiveRow();}highlightQuery(rawQ);}
+function getSearchOptions(base){
+  const o=base||{contains:true,equals:false,regex:false,ignoreSpacing:true,nepaliNorm:true,caseInsensitive:true,filterRows:true};
+  document.querySelectorAll('#searchOpts input[type=checkbox]').forEach(cb=>o[cb.dataset.opt]=cb.checked);
+  if(!o.contains&&!o.equals&&!o.regex)o.contains=true;
+  return o;
+}
+function normalizeForSearch(s,o=getSearchOptions()){
+  s=String(s||'');
+  if(o.caseInsensitive)s=s.toLowerCase();
+  if(o.ignoreSpacing)s=s.replace(/\s+/g,'');
+  if(o.nepaliNorm)s=nepNorm(s);
+  return s;
+}
+function searchKey(s){return normalizeForSearch(s);}
+function rowMatches(text,rawQ,o=getSearchOptions()){
+  rawQ=String(rawQ||'').trim();if(!rawQ)return true;
+  if(o.regex){try{return new RegExp(rawQ,o.caseInsensitive?'i':'').test(String(text||''));}catch(e){return false;}}
+  const hay=normalizeForSearch(text,o),needle=normalizeForSearch(rawQ,o);
+  if(o.equals)return hay===needle;
+  return hay.includes(needle);
+}
+function clearMarks(){document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));}
+function markText(root,re){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){let p=node.parentElement;if(!p||p.closest('mark,script,style'))return NodeFilter.FILTER_REJECT;re.lastIndex=0;return re.test(node.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{let text=node.nodeValue;re.lastIndex=0;let frag=document.createDocumentFragment(),last=0,m;while((m=re.exec(text))){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));let mk=document.createElement('mark');mk.textContent=m[0];frag.appendChild(mk);last=m.index+m[0].length;if(m[0].length===0)re.lastIndex++;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.replaceWith(frag);});
+}
+function highlightQuery(raw,navOnly=false){
+  let o=getSearchOptions();raw=String(raw||'').trim();if(!raw||!/[A-Za-z0-9०-९ऀ-ॿ]/.test(raw))return;
+  let re;try{re=o.regex?new RegExp(raw,o.caseInsensitive?'gi':'g'):new RegExp(escapeRegExp(raw),o.caseInsensitive?'gi':'g');}catch(e){return;}
+  let selector=navOnly?'#navlist .navitem:not(.hidden)':'tbody tr:not(.hidden), #navlist .navitem:not(.hidden)';
+  document.querySelectorAll(selector).forEach(el=>markText(el,re));
+}
+function refreshSearchData(){document.querySelectorAll('tbody tr').forEach(tr=>tr.dataset.search=searchKey(tr.textContent));}
+function applySearch(){
+  let rawQ=document.getElementById('q').value,o=getSearchOptions();
+  clearMarks();refreshSearchData();matches=[];let visible=0,total=0;
+  document.querySelectorAll('tbody tr').forEach(tr=>{total++;let ok=rowMatches(tr.textContent,rawQ,o);let hide=o.filterRows&&rawQ&&!ok;tr.classList.toggle('hidden',!!hide);if(!hide)visible++;if(rawQ&&ok)matches.push(tr);});
+  document.getElementById('rowCount').textContent=visible+' / '+total+' rows';
+  document.getElementById('matchCount').textContent=matches.length+' matches';
+  document.getElementById('searchWrap').classList.toggle('has-value',!!rawQ);
+  let nr=document.getElementById('noResults');
+  nr.style.display=(rawQ&&visible===0)?'block':'none';
+  matchIndex=matches.length?0:-1;
+  if(matches.length){let tr=matches[0];activeTable=+tr.dataset.ti;activeRow=+tr.dataset.ri;renderTabs();renderNav();setActiveRow();}else{renderNav();}
+  highlightQuery(rawQ);
+}
 function moveMatch(step){if(!matches.length)return;matchIndex=(matchIndex+step+matches.length)%matches.length;let tr=matches[matchIndex];activeTable=+tr.dataset.ti;activeRow=+tr.dataset.ri;renderTabs();renderNav();setActiveRow();tr.scrollIntoView({behavior:'smooth',block:'center'});}
 function csvEscape(s){s=String(s??'');return '"'+s.replace(/"/g,'""')+'"';}
-function downloadCSV(){let lines=[];TABLES.forEach(t=>{lines.push(csvEscape(t.title));t.rows.forEach(r=>lines.push(r.map(csvEscape).join(',')));lines.push('');});let blob=new Blob(['﻿'+lines.join('\n')],{type:'text/csv;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kathmandu-district-court-employee-tables.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('CSV डाउनलोड भयो');}
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1600);}
-document.getElementById('q').addEventListener('input',applySearch);document.getElementById('clearSearch').onclick=()=>{document.getElementById('q').value='';applySearch();};document.getElementById('navFilter').addEventListener('input',renderNav);document.getElementById('prevBtn').onclick=()=>moveMatch(-1);document.getElementById('nextBtn').onclick=()=>moveMatch(1);document.getElementById('printBtn').onclick=()=>window.print();document.getElementById('csvBtn').onclick=downloadCSV;
+function downloadCSV(){
+  let lines=[];
+  TABLES.forEach(t=>{lines.push(csvEscape(t.title));t.rows.forEach(r=>lines.push(r.map(csvEscape).join(',')));lines.push('');});
+  let blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kathmandu-district-court-staff.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  showToast('CSV डाउनलोड भयो');
+}
+function showToast(msg){
+  let el=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+document.getElementById('q').addEventListener('input',applySearch);
+document.getElementById('clearSearch').onclick=()=>{document.getElementById('q').value='';applySearch();};
+document.getElementById('navFilter').addEventListener('input',renderNav);
+document.getElementById('prevBtn').onclick=()=>moveMatch(-1);
+document.getElementById('nextBtn').onclick=()=>moveMatch(1);
+document.getElementById('printBtn').onclick=()=>window.print();
+document.getElementById('csvBtn').onclick=downloadCSV;
+document.getElementById('optBtn').onclick=()=>document.getElementById('searchOpts').classList.toggle('show');
+document.querySelectorAll('#searchOpts input').forEach(cb=>cb.addEventListener('change',applySearch));
+document.addEventListener('click',e=>{
+  let m=document.getElementById('searchOpts'),b=document.getElementById('optBtn');
+  if(m&&b&&!m.contains(e.target)&&e.target!==b&&!b.contains(e.target))m.classList.remove('show');
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==document.getElementById('q')){e.preventDefault();document.getElementById('q').focus();}
+  if(e.key==='Escape'){document.getElementById('q').value='';applySearch();}
+  if(e.key==='F3'||(e.key==='g'&&e.ctrlKey)){e.preventDefault();moveMatch(e.shiftKey?-1:1);}
+});
+
 init();
 </script>
 </body>
